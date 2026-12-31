@@ -1,0 +1,22 @@
+{
+  "title": "Arithmetic easiness VIII: character laws at prescribed primes",
+  "description": "We construct easy quantum groups with bounded character laws at prescribed primes. Permutation averages of return counts relate finite-order realizations to short words of prime-power order in the diagonal group. This release includes the 44-page preprint, LaTeX source, programs and reference outputs.",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Universit\u00e9",
+      "orcid": "0000-0003-4680-0364"
+    },
+    {
+      "name": "Pineda Montoya, Santiago"
+    }
+  ],
+  "keywords": [
+    "Easy quantum group",
+    "character law",
+    "p-adic measure",
+    "return count"
+  ]
+}
