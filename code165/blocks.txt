@@ -1,0 +1,18 @@
+N 13 free tau_2, tau_4, tau_8 mod 9 8 5 8
+N 14 free tau_2, tau_4, tau_8 mod 9 8 8 5
+N 15 free tau_2, tau_4, tau_8 mod 9 5 5 5
+N 16 free tau_2, tau_4, tau_8 mod 9 5 2 2
+N 17 free tau_2, tau_4, tau_8 mod 9 5 2 5
+N 18 free tau_2, tau_4, tau_8 mod 9 2 8 2
+direct fixed-point counts and radial walks: p 3 ranks 2..26
+direct fixed-point counts and radial walks: p 5 ranks 2..24
+direct fixed-point counts and radial walks: p 7 ranks 2..18
+coefficient systems have rank 2p-4 at all odd primes through 31
+digit recursion: p 3 ranks 2..80 exceptions 6 first [13, 14, 15, 16, 17, 18]
+digit recursion: p 5 ranks 2..3124 exceptions 74 first [801, 802, 803, 804, 805, 806, 807, 808]
+limiting fraction: p 3 9/26
+limiting fraction: p 5 14453125/476379541
+N 15, precision 1 half-lengths 9 18 residues 2 2
+N 15, precision 2 half-lengths 27 54 residues 5 5
+N 15, precision 3 half-lengths 81 162 residues 14 14
+N 15, precision 4 half-lengths 243 486 residues 41 14

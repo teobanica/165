@@ -1,0 +1,5 @@
+Threshold, first prime: 900 907
+Upper geometric bound in millionths: 357
+Lower good/bad ratio in thousandths: 2135
+Finite difference checks: 38554
+Rank three, order four, moments at 8 and 10: 92 611

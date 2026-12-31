@@ -1,0 +1,9 @@
+Short returns, prime, rank at 24, norm exponent bound: 3 25 10
+Short returns, prime, rank at 24, norm exponent bound: 5 25 4
+Short returns, prime, rank at 24, norm exponent bound: 7 25 3
+Short returns, prime, rank at 24, norm exponent bound: 11 25 2
+Balanced S_N rank at 24, N = 2 at 2,3,5,7,11: 25 25 25 25 25
+Balanced S_N rank at 24, N = 3 at 2,3,5,7,11: 25 24 23 25 24
+Balanced S_N rank at 24, N = 4 at 2,3,5,7,11: 21 24 24 25 25
+Balanced S_N rank at 24, N = 5 at 2,3,5,7,11: 21 25 25 25 25
+Finite tests passed.

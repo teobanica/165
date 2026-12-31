@@ -1,0 +1,10 @@
+MATCH moments5
+MATCH walk
+MATCH blocks
+MATCH precision
+MATCH prefix
+MATCH turns
+MATCH choice
+MATCH reflections
+MATCH ranks
+PASS on 9 programs.

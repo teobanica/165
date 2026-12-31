@@ -1,0 +1,15 @@
+free walks checked for 0..12 letters and half-lengths 0..300
+N 2 max observed failure length minus p 1
+N 3 max observed failure length minus p 1
+N 4 max observed failure length minus p 1
+N 5 max observed failure length minus p 1
+N 6 max observed failure length minus p 1
+N 7 max observed failure length minus p 1
+N 8 max observed failure length minus p 1
+N 9 max observed failure length minus p 1
+N 10 max observed failure length minus p 1
+N 11 max observed failure length minus p 1
+N 12 max observed failure length minus p 1
+permutation tests 568
+torsion tests 48
+small-prime permutation checks 192

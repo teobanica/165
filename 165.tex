@@ -1,0 +1,1409 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[titles]{tocloft}
+\setlength{\cftsecnumwidth}{2em}
+\renewcommand{\arraystretch}{1.15}
+\postdisplaypenalty=10000
+\predisplaypenalty=10000
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,fit,shapes.geometric}
+\usepackage{hyperref}
+
+\definecolor{citeblue}{RGB}{0,62,168}
+\definecolor{linkred}{RGB}{168,24,36}
+\definecolor{urlgreen}{RGB}{0,104,74}
+\hypersetup{
+    colorlinks=true,
+    citecolor=citeblue,
+    linkcolor=black,
+    urlcolor=urlgreen,
+    bookmarksnumbered=true,
+    pdflang=en,
+    pdftitle={Arithmetic easiness VIII: character laws at prescribed primes},
+    pdfauthor={T. Banica and S. Pineda Montoya}
+}
+
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\setcounter{tocdepth}{1}
+\setlength{\emergencystretch}{1.5em}
+\flushbottom
+\clubpenalty=5000
+\widowpenalty=5000
+\ifdefined\pdfinfoomitdate
+    \pdfinfoomitdate=1
+    \pdfsuppressptexinfo=15
+    \pdftrailerid{}
+\fi
+
+\title{Arithmetic easiness\\VIII: character laws at prescribed primes}
+\author{T. Banica and S. Pineda Montoya}
+\date{}
+
+\linespread{1.008}
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We construct easy quantum groups with infinite diagonal group whose main character $\chi$ has a bounded law on $\mathbf Z_p$ at prescribed primes $p$. At rank $3$ we can take any single prime $p\ge907$ and exclude compact realizations of finite order at every other prime. We compute the moments by averaging return counts over permutations. For odd $p$, a finite-order realization of this average on $\mathbf Z_p$ after an invertible affine change forces a short reduced word of $p$-power order in the diagonal group.
+\end{abstract}
+
+\begin{figure}[!b]
+\footnotesize
+\raggedright
+\rule{.28\textwidth}{.4pt}\par
+\vspace{2pt}
+\textit{2020 Mathematics Subject Classification.} 20G42 (11S80, 20F06, 44A60).\\
+\textit{Key words.} Easy quantum group, character law, $p$-adic measure, return count.
+\end{figure}
+
+\begingroup
+\color{linkred}
+\hypersetup{linkcolor=linkred}
+\setlength{\cftbeforesecskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\tableofcontents
+\endgroup
+
+\setlength{\parskip}{2pt plus 2pt minus .4pt}
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Can the main character of an easy quantum group have a bounded law at just one prime, say $907$? At rank $3$ we can arrange this even when the diagonal group maps onto the infinite dihedral group. Its real law has infinite support and integer moments.
+
+With $u$ the fundamental representation and $h$ the Haar functional we are interested in
+$$\chi=\sum_{i=1}^N u_{ii},\qquad m_n=h(\chi^n)=\dim Fix(u^{\otimes n})$$
+A bounded law on $\mathbf Z_p$ is a bounded $\mathbb C_p$-valued measure with moments $m_n$. At finite order the bound may also involve divided differences up to a fixed order.
+
+We use easy families defined by relations among involutions. The relations are preserved by every map of the letters, including identifications. At rank $N$ write $a_1,\ldots,a_N$ for the generators of the diagonal group $\Gamma_N$. Given $\sigma\in S_N$, count the words of length $n$ equal to the identity using letters $a_i$ with $\sigma(i)=i$. Denoting the count by $r_n(\sigma)$, we have
+$$m_n=\frac1{N!}\sum_{\sigma\in S_N} r_n(\sigma)$$
+The problem in \cite{GL} is whether an infinite $\Gamma_N$ can give a bounded law on $\mathbf Z_p$, possibly after dilation.
+
+{\samepage
+\begin{introtheorem}
+Fix $N\ge3$. For every sufficiently large prime $p$ there is such an easy family with infinite diagonal group $\Gamma_N$ whose main character at rank $N$ has a bounded law of norm $1$ on $\mathbf Z_p$, without dilation. At this rank there is no compact realization of finite order at any other prime, even after an invertible affine change. At $N=3$ we may take any prime $p\ge907$.
+\end{introtheorem}
+\par}
+
+The family may depend on $p$. For a fixed family the possible primes satisfy a restriction from the real support \cite{series7}. In fact we can prescribe sets $S_d$ of primes simultaneously at all ranks $d\ge3$, with a lower bound on the primes and an upper bound on
+$$\sum_{p\in S_d}\frac{\log p}{p-1}$$
+depending on $d$. We can also prescribe the least orders on each local ball and arrange differential algebraic independence of the moment series.
+
+We use infinitely many relations of increasing lengths, without assuming finite presentation. One orbit of new relations of length $n$ adds $2n$ to $m_n$ and leaves the earlier moments unchanged. At first sight the factor $n$ looks troublesome when $p\mid n$. But rotating the old returning words gives exactly the congruence needed to divide by the $p$-part of $n$. Each relation disappears on identifying any $2$ letters. In the construction at one fixed rank every proper subalphabet therefore has an algebraic return series, while the full alphabet gives a non-D-finite series for any nonempty prescription.
+
+Conversely, which relations must hold for a given group? We can ask this for the average above with any $N$ involutions. A $p$-return is a word whose product has $p$-power order, including $1$. Denote by $g_p$ the least positive length of a $p$-return without adjacent repetitions, taking $g_p=\infty$ when none exists. Let $w_t$ be the proportion of permutations with $t$ fixed points. For $0\le u<p$ put
+$$\widehat A_u=\sum_{t=u\ (p)}(1-t/2)w_t,\qquad \widehat B_u=\sum_{t=u\ (p)}(t/2)w_t$$
+We keep these sums in $\mathbb Q$ before taking valuations, with $v_p(0)=\infty$.
+
+{\samepage
+\begin{introtheorem}
+Let $(m_n)$ be the permutation averages of the return counts for $N\ge2$ involutions. Let $p$ be an odd prime with $m_n\in\mathbf Z_p$ for every $n$. Suppose an invertible affine change of $(m_n)$ admits a finite-order realization on $\mathbf Z_p$. Then
+$$p>N\quad\Longrightarrow\quad g_p\le p+1$$
+For every $N\ge2$ we have
+$$g_p\le(p^2+2p-3)p^{b+\beta}$$
+where $b=[\log_p N]$ if all permutations of the letters preserve $p$-returns and $b=v_p(N!)$ otherwise. Here
+$$\beta=\min\left(\{v_p(\widehat B_u):u\ne1\}\cup\{v_p(\widehat A_u):u\notin\{0,1,2\}\}\right)$$
+is a finite integer, with $\beta\ge0$ and $\beta=0$ for $N\le p^{p-1}+p^{p-2}$.
+\end{introtheorem}
+\par}
+
+The key is to compare the limits of $m_{np^j}$ as $j$ grows with the counts for a free product of involutions. In the absence of elements of order $p$ the word obtained gives an ordinary relation. Counting longer words of $p$-power order also lets us test primes dividing $N!$.
+
+Under relabeling at $p=3$ the bound with $\beta=0$ works up to $N=12$. At $N=13$ the free counts satisfy every required shift modulo $3$, but the first $2$ positive even limits already disagree modulo $9$. Going through modulus $81$ at $N=15$ gives a uniform bound $g_3\le972$ for all $N\le243$. At every odd prime there are infinitely many such exceptional ranks, where the free counts pass the complete shift test modulo $p$. At $p=3,5,7$ the first exceptions are
+$$13,\qquad 801,\qquad 112747994815$$
+respectively. We count the exceptional ranks in each interval $p^b\le N<p^{b+1}$ from the leading digits of $N-1$. The exact precision comes from the fact that the limits of the tree counts are affine on each residue class of the number of letters. This gives a criterion for arbitrary permutation subgroups and an even-length variant at $2$.
+
+The balanced word model has a relation of length $6$ at every rank at least $3$. We exclude compact finite-order realizations of every integral perturbation agreeing with its even permutation averages eventually at one explicit prime-power precision. For general infinite diagonal groups we give a necessary and sufficient uniform bound using finite prefixes. Under dilation each finite test needs only finitely many algebraic candidates. Boundedness as the prefix grows remains a separate question.
+
+The paper is organized as follows. Section 1 recalls the character formula and the local estimates. Sections 2-3 compare returns at prime powers with free walks. Sections 4-6 give the short word bounds, the exceptional ranks and the first obstructing precision. Section 7 deals with short returns and finite prefixes. Sections 8-9 construct the relations and prescribe the primes. Sections 10-11 treat simultaneous prescriptions, differential independence and decidability. Section 12 gives the computational checks.
+
+\medskip
+\noindent\textit{Acknowledgments.} OpenAI ChatGPT and Codex assisted with the mathematical exploration, the proofs, the computer programs and the preparation of the manuscript. Anthropic Claude helped with the reports, sometimes leading to new theorems. We are very grateful to both.
+
+\section{Character laws and local measures}
+\label{p:adelic}
+
+Consider the main character $\chi=\sum_i u_{ii}$ of an easy quantum group with fundamental representation $u$ of size $N$. With $h$ the Haar functional we have
+$$m_j=h(\chi^j)=\dim Fix(u^{\otimes j})$$
+since averaging $u^{\otimes j}$ gives the projection onto its fixed space. For the description in terms of partitions see \cite{GL,OB}.
+
+We use the construction of Raum and Weber~\cite{RW23}. Let $W_N$ and $W_\infty$ be the free products of $N$ and of countably many copies of the cyclic group of order $2$, respectively. Take a normal subgroup $H$ of $W_\infty$ invariant under all maps of the letters, including identifications. The diagonal group at rank $N$ is
+$$\Gamma_N=W_N/(W_N\cap H)\subset W_\infty/H$$
+Denote the images of the first $N$ generators by $a_1,\ldots,a_N$.
+
+A word $i_1\ldots i_j$ is a return if $a_{i_1}\ldots a_{i_j}=1$. Its equality pattern is the partition of the positions into the sets of occurrences of each letter. The partitions of the easy family associated to $H$ are the equality patterns of words trivial in $W_\infty/H$.
+
+The fixed space is spanned by the partition vectors associated to returning patterns. To see the count at finite $N$, write the vector for $\pi$ as a sum of the tensors $e_{i_1}\otimes\ldots\otimes e_{i_j}$ with indices constant on each block of $\pi$. Group these tensors according to their exact equality pattern. Every pattern obtained by merging blocks still gives a return, since the merger identifies letters. Patterns with more than $N$ blocks have zero exact sum. Triangular inversion on the remaining patterns therefore gives a spanning family of exact sums, and these are independent by disjointness of their supports. Thus $m_j$ counts returning patterns on at most $N$ letters.
+
+Equivalently we are counting the orbits of returns under relabeling by $S_N$. With $\lambda$ the left regular representation of $\Gamma_N$, the walk using the letters fixed by $\sigma\in S_N$ has operator and return counts
+$$B_\sigma=\sum_{i:\,\sigma(i)=i}\lambda(a_i),\qquad r_j(\sigma)=\langle B_\sigma^j\delta_1,\delta_1\rangle$$
+Thus $r_j(\sigma)$ counts words of length $j$ in the fixed letters whose product is the identity. The average of the spectral measures at $\delta_1$ is a probability measure with moments
+$$m_j=\frac1{N!}\sum_{\sigma\in S_N}r_j(\sigma)$$
+by the orbit counting formula. We also use this average for other groups, requiring integrality only at the given prime.
+
+Suppose $m_j\in\mathbb Z$ for $j\ge0$. The same data define linear functionals on $\mathbb R[x]$ and on $\mathbb C_p[x]$ for every prime $p$, by specifying the value on each monomial. To distinguish these interpretations we write
+$$m_j=\int_{\mathbb R}x^j\,d\mu(x)=\Lambda_p(x^j)$$
+whenever the first functional is given by a positive measure of compact real support and the second admits the indicated local realization. We use $\log$ for the natural logarithm.
+
+Fix $p$, put $C=\mathbb C_p$ and write $|x|=p^{-v(x)}$, with $v=v_p$, $v(0)=+\infty$. The valuation ring of $C$ is denoted by $\mathcal O$. We recall the estimates of \cite{series6} in the precise form needed here. On a nonempty compact $E\subset C$, the divided difference of a polynomial is determined by $[x_0]f=f(x_0)$ and
+$$[x_0,\ldots,x_j]f=\frac{[x_1,\ldots,x_j]f-[x_0,\ldots,x_{j-1}]f}{x_j-x_0}$$
+for distinct nodes, with polynomial continuation to repeated nodes. This is a symmetric polynomial in its arguments. In particular $[a,\ldots,a]f=f^{(j)}(a)/j!$. A linear functional on $C[x]$ has order at most $h$ on $E$ for an integer $h\ge0$ when
+$$|\Lambda(f)|\le K_0\|f\|_{E,h},\qquad \|f\|_{E,h}=\max_{0\le j\le h}\sup_{x_0,\ldots,x_j\in E}|[x_0,\ldots,x_j]f|$$
+for a constant $K_0$. We use the completion after taking the quotient by the null space. These definitions retain derivatives at isolated points. If the functional is of order at most $h$ on $E$, it has the same bound on a larger compact set. An invertible affine substitution preserves the order after transforming $E$, since the order-$j$ difference acquires the factor $b^j$ for slope $b$. The product rule for divided differences also gives boundedness of multiplication by a fixed polynomial. An order $0$ realization is a bounded measure. Its norm is the smallest possible bound $K_0$.
+
+A prime is admissible for an affine change if there are $u,b\in\mathbb C_p$, $b\ne0$, for which the sequence
+$$\sum_{k=0}^j\binom jk u^{j-k}b^k m_k\qquad(j\ge0)$$
+has a realization of finite order on $\mathbf Z_p$. For dilations we impose $u=0$. One must allow the order and the bound of the functional to vary with $p$ in making a simultaneous estimate. Denote the sets of primes admissible for dilations and for affine changes by $S_{\rm dil}$ and $S_{\rm aff}$ respectively.
+
+We record the local estimates from \cite{series7} that we need. On a ball of center $a$ and radius $r$ the Gauss norm of $\sum_i c_i(x-a)^i$ is $\max_i |c_i|r^i$.
+
+{\samepage
+\begin{lemma}\label{p:cutoff}
+Partition $E$ into relative balls of the same positive radius $r\le1$, taken closed. For $f$ given by a polynomial on each ball, use the polynomial germs at repeated nodes. If the Gauss norm of every piece on its ball is at most $M$, then
+$$\|f\|_{E,h}\le M r^{-h}$$
+These piecewise polynomials belong to the completion at every fixed order. In particular one may cut off a polynomial to a clopen set and then compare $2$ realizations on the union of their compact sets.
+\end{lemma}
+\par}
+
+\begin{proof}
+We recall the argument of \cite{series7}. On each piece the order-$k$ divided difference has bound $Mr^{-k}$ by expanding the monomials about the center. For nodes in different pieces use the recursion with the extreme nodes in different balls. For the approximation one first approximates a clopen indicator by a polynomial with error less than $1$ in the Gauss norms on a sufficiently fine partition. Taking successive $p$-th powers then gives convergence in these norms by
+$$|(1+z)^p-1|\le\max(p^{-1}|z|,|z|^p)\qquad(|z|<1)$$
+which holds also for the Gauss norm. Multiplication by the given polynomials gives the claim.
+\end{proof}
+
+For integral moments we can first restrict the supporting set. The same argument gives a necessary congruence at every precision.
+
+{\samepage
+\begin{lemma}\label{p:integral}
+Suppose $m_j\in\mathcal O$ for all $j$ and a functional of order at most $h$ on a compact $E$ has these moments. If some $m_j\ne0$, then $E_0=E\cap\mathcal O$ is nonempty and the moments admit a functional of order at most $h$ on $E_0$. For each $s>0$ there are $N,T$, with $T>0$, such that $v(m_{n+T}-m_n)\ge s$ for all $n\ge N$.
+\end{lemma}
+\par}
+
+\begin{proof}
+The restriction to $E_0$ follows from \cite{series7}. On $E_0$ cover the unit locus by finitely many balls of radius below $1$. The residues of their centers have orders dividing some integer $d>0$. Thus $x^{dp^k}$ tends to $1$ in the Gauss norms on these balls, while on a finite covering of the remaining locus by balls inside $|x|<1$ the powers $x^n$ tend to zero. Apply Lemma~\ref{p:cutoff} to $x^n(x^{dp^k}-1)$ on a common refinement, first choosing $k$ and then $N$.
+\end{proof}
+
+In particular suppose the affine change is realized on the integers $\mathcal O_K$ of a finite extension $K/\mathbb Q_p$. Pulling it back gives a compact set $u+b\mathcal O_K$. Its nonempty intersection with $\mathcal O$ is $a+b'\mathcal O_K$ with $a,b'\in\mathcal O$, since $b\mathcal O_K\cap\mathcal O$ is obtained by multiplying $b\mathcal O_K$ by a power of a uniformizer. We can take $a=0$ for dilations. For $K=\mathbb Q_p$ we may assume $p^{-1}\le |b'|\le1$ by enlarging this ball on its line if necessary.
+
+For realizations on $\mathbf Z_p$ there is a useful criterion in terms of the Newton expansion. We use $[y]$ for the integer part of a real number $y$.
+
+{\samepage
+\begin{lemma}\label{p:mahlerorder}
+Suppose $\Lambda$ is a polynomial functional, with $b_n=\Lambda(\binom{x}{n})$. The condition $|b_n|=O((n+1)^h)$ is equivalent to order at most $h$ on $\mathbf Z_p$. Moreover, if $\Lambda$ has some finite order there, any realization of order $r$ on any compact $J\subset C$ implies $|b_n|=O((n+1)^r)$.
+\end{lemma}
+\par}
+
+\begin{proof}
+For sufficiency we use the estimate from \cite{series7}
+$$|\Delta^n f(0)|\le C_{p,h}(n+1)^{-h}\|f\|_{\mathbf Z_p,h},\qquad \Delta f(x)=f(x+1)-f(x)$$
+This holds over every complete non-Archimedean extension of $\mathbb Q_p$, since it uses only translations and divided differences. Apply it to the finite expansion $f=\sum_n\Delta^n f(0)\binom{x}{n}$. For $h=0$ the best bound is exactly $\sup_n|b_n|$ since the binomial polynomials have norm $1$ and the differences have norm at most $1$.
+
+For necessity assume the $2$ realizations in the last assertion. Set $l=[\log_p n]$ for $n\ge1$. On $J\cup\mathbf Z_p$ keep $\binom{x}{n}$ on the balls of radius $p^{-l}$ meeting $\mathbf Z_p$ and set it equal to zero elsewhere. The local Gauss norms are at most $1$. In fact the first $l$ levels in the falling factorial contribute at least $\sum_{i=1}^l[n/p^i]=v(n!)$. By Lemma~\ref{p:cutoff} at the larger order both realizations agree on this test. Its value on the first is $b_n$ and the estimate of Lemma~\ref{p:cutoff} on $J$ bounds that value by a constant times $p^{rl}\le n^r$. Take $J=\mathbf Z_p$ for ordinary necessity.
+\end{proof}
+
+If the ordinary moment series satisfies a nontrivial homogeneous linear differential equation with polynomial coefficients, we call it D-finite. By \cite{series6}, for a realization of finite order on a compact set, D-finiteness forces the functional to be a finite sum of derivative evaluations. In particular its moment series is rational and the Hankel matrix $(m_{i+j})_{i,j\ge0}$ has finite rank. For integer moments this rank is the same over $\mathbb C_p$ and over $\mathbb R$, by the minor criterion.
+
+There is also a restriction involving all primes at once. For a positive real measure of infinite support in an interval of length $4a$ with integer moments, \cite{series7} gives
+$$\sum_{p\in S_{\rm aff}}\frac{\log p}{p-1}\le \log a$$
+even when the affine changes and orders vary with the prime. For characters this gives the following consequence of the walk formula, as in \cite{series7}.
+
+{\samepage
+\begin{corollary}\label{p:easyinf}
+For the easy family associated to $H$, suppose that $\Gamma_N$ is infinite. Then
+$$\sum_{p\in S_{\rm dil}}\frac{\log p}{p-1} \le\sum_{p\in S_{\rm aff}}\frac{\log p}{p-1}\le\log(N/2)$$
+Both sets are empty at $N=2$. At $N=3$ neither set contains $2$ or $3$. More generally $N/2$ may be replaced by $R/2$ where $R$ is the maximum of the walk operator norms in \cite{GL}.
+\end{corollary}
+\par}
+
+\begin{proof}
+The moments of $\chi$ are integers by the fixed-space description in \cite{GL}. Their real law is the average of the spectral laws at the identity of sums of at most $N$ involutive translations, hence is supported in $[-R,R]\subset[-N,N]$. The identity permutation gives the walk $B=B_{id}$ with all generators. The vectors $\delta_1,B\delta_1,\ldots,B^k\delta_1$ are independent for every $k$. Indeed there are group elements of each word length in an infinite finitely generated group, by finiteness of balls and prefixes of geodesics. At distance $j$ the vector $B^j\delta_1$ has a positive entry where all lower powers vanish. Thus the spectral law of this walk has infinite support, which persists in the positive average. The claimed bound follows by taking $a=R/2$. By positivity all leading Hankel determinants are strictly positive, since a polynomial vanishing on this support is zero.
+\end{proof}
+
+For an infinite diagonal group the primes in $S_{\rm aff}$ have relative natural density zero. Indeed on $p\le x$ each weight is at least $\log x/(x-1)$. Applying this bound to tails of the convergent sum gives $\#\{p\in S_{\rm aff}:p\le x\}=o(x/\log x)$, and we conclude by the prime number theorem.
+
+\section{Return counts at prime powers}
+\label{p:walks}
+
+What does a bounded law at one prime force on the relations in the group? For the problem in \cite{GL}, the useful counts include words representing elements of finite order. For a word on a finite alphabet of elements of a group, call it a $p$-return if its product has finite order a power of $p$, including order $1$. Count ordinary returns and $p$-returns with the same alphabet and the same multiplicities. A list of alphabets in possibly different groups, with integer weights divided by a fixed positive integer $D$, gives $2$ weighted counts $m_n$ and $t_n$ respectively. Assume $m_n\in\mathbf Z_p$ for all $n$ and $m_0=1$. The $t_n$ need not have this integrality. For the moments of $\chi$ in Section~\ref{p:adelic} we take $D=N!$ with one alphabet $\{i:\sigma(i)=i\}$ per permutation $\sigma\in S_N$, each of weight $1/N!$.
+
+The same construction works for subgroups of the symmetric group.
+
+{\samepage
+\begin{lemma}\label{p:ghost}
+For each $n\ge0$ there is a limit $\tau_n\in\mathbf Z_p$ with
+$$\tau_n=\lim_{j\to\infty} m_{np^j}=\lim_{j\to\infty} t_{np^j}, \qquad v(\tau_n-t_{np^j})\ge j+1-v(D)$$
+In particular $\tau_{pn}=\tau_n$. If all groups have no element of order $p$ then $t_n=m_n$.
+\end{lemma}
+\par}
+
+\begin{proof}
+The assertion for $n=0$ follows from the empty word convention. Rotate a word of length $np^j$ in steps of $n$ letters. Products of rotations are conjugate. The orbits of size less than $p^j$ for $j>0$ are exactly the $p$-fold repeats. Such a word is a $p$-return if and only if its base word is one. This proves $v(t_{np^j}-t_{np^{j-1}})\ge j-v(D)$ and the asserted rate for the second limit. To compare with ordinary returns, fix $b\ge0$. At level $j\ge b$, orbits of size above $p^b$ contribute zero modulo $p^{b+1}$ before dividing by $D$. All other words repeat a base word of length $np^b$. The finite list of $p$-power orders at this level is killed by $p^{j-b}$ for all sufficiently large $j$. The $2$ counts therefore agree to precision $b+1-v(D)$ eventually. This proves the first equality, including integrality.
+\end{proof}
+
+For an elementary example, take just one letter generating a cyclic group of order $p^2$. Then $m_n$ is the indicator of $p^2\mid n$, whereas $t_n=1$ for every $n$. Thus the $2$ limits agree after $2$ steps, although the counts can differ on the first $2$ levels. If instead the letter has order $p^2d$ with $d$ prime to $p$, the $2$ sequences have common limit equal to the indicator of $d\mid n$. This dependence on the prime-to-$p$ part explains the need to retain the $p$-returns before passing to the limit.
+
+The program \texttt{moments5.py} compares the $2$ counts for the alphabet $1,-1,2$ in $\mathbb Z_{2p^2}$ at $p=2,3,5$. It verifies the divisibility of successive differences of $p$-return counts and the agreement to the predicted precision after $2$ additional levels.
+
+We also average over a subgroup $L\subset S_N$. The point of considering subgroups is that the cost in precision can be much smaller than $v(\#L)$. For an involutive alphabet $a_1,\ldots,a_N$ in a group $\Gamma$ take
+$$m_n=\frac1{\#L}\sum_{\sigma\in L}r_n(\sigma),\qquad t_n=\frac1{\#L}\sum_{\sigma\in L}t_n(\sigma)$$
+where $t_n(\sigma)$ counts the $p$-returns on the fixed letters of $\sigma$. Write $q=p^b$ for the largest power of $p$ dividing the order of an element of $L$. In particular $q=1$ if $p$ does not divide $\#L$. The cycle decomposition gives $b\le[\log_p N]$, with equality for $S_N$.
+
+{\samepage
+\begin{lemma}\label{p:labels}
+Suppose that relabeling by $L$ preserves the $p$-return property. Then $t_n$ counts the $L$-orbits of $p$-returns, and
+$$v(\tau_n-t_{np^j})\ge j+1-b$$
+for all $n,j\ge0$. If $p$ does not divide $\#L$, the estimate holds without any relabeling hypothesis.
+\end{lemma}
+\par}
+
+\begin{proof}
+A word is included in the average with weight equal to its stabilizer order divided by $\#L$. Every orbit in the set of $p$-returns therefore contributes $1$. For $S_N$ this simply counts equality patterns having at most $N$ classes.
+
+Rotate a word on $np^k$ positions by $n$ places, with $n,k>0$. This gives a cyclic action on the $L$-orbits since rotations and relabelings commute and preserve $p$-returns. Consider a cycle of length $p^a$ in this action. Rotation through $np^a$ places sends a given representative to a relabeling by some $\sigma\in L$. On the letters occurring in the word, $\sigma$ has order dividing $p^{k-a}$, hence dividing $p^b$. Thus if $a+b<k$ the representative is fixed by rotation through $np^{k-1}$ places. It is a $p$-fold repeat.
+
+The $L$-orbits of repeats correspond exactly to those at the preceding level. Removing them leaves cycles of length divisible by $p^{k-b}$ for $k>b$. Sum the successive differences and use Lemma~\ref{p:ghost}. The estimate at $j<b$ follows by integrality. The empty word is fixed throughout. For $p\nmid\#L$ Lemma~\ref{p:ghost} itself suffices.
+\end{proof}
+
+There is a second use for the same rotation. Let $t=t(\sigma)$ be the number of fixed letters and write $\mu_L(F)$ for the average of $F(t)$ over $L$. Thus $\mu_L(t^d)$ is the number of orbits of all words of length $d$, by the same stabilizer count. In particular $\mu_L$ takes integral polynomials to integers and acts by reduction on $\mathbb F_p[t]$. A characteristic $p$ calculation must average over $L$ before this reduction when $p\mid\#L$.
+
+{\samepage
+\begin{lemma}\label{p:fixed}
+With $r=t^q$ the reduced functional $\mu_L$ factors through
+$$\mathbb F_p[t]/(r^p-r)$$
+even when $p$ divides $\#L$. For $L=S_N$ one has $\mu_L((t)_d)=1$ for $0\le d\le N$ and $0$ thereafter, where $(t)_d$ denotes the falling factorial.
+\end{lemma}
+\par}
+
+\begin{proof}
+Count the $L$-orbits of words of length $d+pq$ by rotating the last $pq$ letters one place. A fixed orbit has a representative whose rotation agrees with a relabeling. The relabeling fixes the initial $d$ letters and on the rest has order dividing $pq$, hence dividing $q$. The last $pq$ letters are therefore a $p$-fold repeat. The converse needed here is a counting statement. All remaining orbits, after removing every repeat, occur in cycles of length divisible by $p$. Deleting the extra copies gives
+$$\mu_L(t^d r^p)=\mu_L(t^d r)\quad\text{in }\mathbb F_p$$
+since repetition respects and reflects equivalence under $L$. This proves the first assertion by linearity. The second follows by counting the orbits of words with distinct letters.
+\end{proof}
+
+The distinction between $q$ and the group order can already be seen in a regular action of an elementary abelian group of order $p^d$. At precision $1$ the power $p$ works for all $d$, whereas a direct use of the denominator in Lemma~\ref{p:ghost} would require $p^d$.
+
+The limits $\tau_n$ exist for purely combinatorial reasons. A local moment realization imposes a second description of these numbers. The new constraint involves only the residue field and the action of the Frobenius map.
+
+For $u\in\overline{\mathbb F}_p$ let $[u]$ denote its Teichm\"uller lift, with $[0]=0$. Use the convention $0^0=1$.
+
+{\samepage
+\begin{theorem}[The finite spectrum of the limit]\label{p:finiteghost}
+Suppose an invertible affine change of $m_n$ has a realization of finite order on $\mathbf Z_p$. Then there is a set $U$ contained in one affine $\mathbb F_p$-line of $\overline{\mathbb F}_p$ and nonzero weights $w_u\in\mathcal O$ such that
+$$\tau_n=\sum_{u\in U}w_u[u]^n\qquad(n\ge0)$$
+The Frobenius map preserves this set and the weights are constant on its orbits. For a dilation the line can be taken through $0$. More generally this statement holds with $\mathbb F_p$-line replaced by $\mathbb F_q$-line for realizations on the integers of a finite extension of residue cardinality $q$. If $p$ is odd and the odd moments vanish, or if only dilations are allowed, the line in the rational case can be taken through $0$. In that case either $\tau_n=0$ for all $n>0$ or there is $\xi\in\mathbf Z_p^\times$, $\xi^{p-1}=1$, satisfying
+$$\tau_{n+p-1}=\xi\tau_n\quad(n\ge1)$$
+If $\tau_2\ne0$ then $\xi=\pm1$. In particular with $j=s-1+v(D)$ and $s\ge1$ one has
+$$t_{(n+p-1)p^j}=\xi\,t_{np^j}\ (p^s) \qquad (n\ge1)$$
+For a dyadic dilation the limit is constant on positive indices.
+\end{theorem}
+\par}
+
+\begin{proof}
+Pull back the functional and apply Lemma~\ref{p:integral}. By the normalization in Section~\ref{p:adelic}, the resulting compact set is $a+b\mathcal O_K$ with $a,b\in\mathcal O$ and $K$ the chosen local field, so its reductions are in such a line. In the dilation case take $a=0$. For each residue $u$ use the weight of the corresponding clopen piece. Choose $f$ with all these residues in $\mathbb F_{p^f}$. On that piece $x^{p^{fj}}$ converges to $[u]$ in every fixed order. Indeed at $u\ne0$ cover it by finitely many small balls on which $x/[u]-1$ has Gauss norm less than one, and use the power estimate of Lemma~\ref{p:cutoff}. At $u=0$ the Gauss norm of $x$ itself is less than one. The estimate of Lemma~\ref{p:cutoff} gives the required convergence also for fixed powers $n$. Lemma~\ref{p:ghost} now gives the formula. Discard zero weights. Distinct lifts have unit differences, so Vandermonde inversion proves integrality of the weights. The same uniqueness applied to $\tau_{np}=\tau_n$ proves the assertions about the Frobenius map.
+
+Vanishing odd moments at odd $p$ implies vanishing odd $\tau_n$. Vandermonde uniqueness then gives $U=-U$. A line through $2$ opposite nonzero points contains zero. If only zero occurs the positive-index sequence vanishes. Otherwise take $u\ne0$ in the support. For a rational line through $0$, $U\subset u\mathbb F_p$ and $u^p/u\in\mathbb F_p^\times$. Thus $\xi=[u]^{p-1}$ has the asserted properties. Comparing $\tau_{2p}$ with $\tau_2$ gives $\xi^2=1$ when $\tau_2\ne0$. The congruence follows from Lemma~\ref{p:ghost}. This also proves the dyadic assertion.
+\end{proof}
+
+For affine changes we can locate the line by a single moment of the limit. The following observation is useful because in a quotient of a free product even the vanishing of the odd moments might be known only up to the first relation.
+
+{\samepage
+\begin{proposition}\label{p:origin}
+In Theorem~\ref{p:finiteghost}, for realizations on $\mathbf Z_p$ after an invertible affine change, the line containing $U$ passes through the residue of $\tau_1$. In particular if $\tau_1=0\ (p)$, the conclusions for a dilation apply in full, including the shift at every precision.
+\end{proposition}
+\par}
+
+\begin{proof}
+Let $l=a+c\mathbb F_p$ with $c\ne0$ be a line containing the support and put $\eta=c^{p-1}$. In the residue field, the polynomial $x^p-\eta x$ is constant on $l$, with value $a^p-\eta a$. Conversely its level set for that value is exactly $l$, since the polynomial has degree $p$ and the line has $p$ distinct points.
+
+Write $w'_u$ for the reduction of $w_u$ and $t$ for the reduction of $\tau_1$. The sum of the weights is $1$, so $\tau_p=\tau_1$ gives
+$$a^p-\eta a=\sum_{u\in U}w'_u(u^p-\eta u)=t-\eta t=t^p-\eta t$$
+where $t^p=t$ since $\tau_1\in\mathbf Z_p$. Thus $t$ belongs to the line. This uses all the weights before reduction, even if some have zero residue. The line itself therefore contains every point of the original residue support. If $t=0$ the last part of the proof of Theorem~\ref{p:finiteghost} applies directly.
+\end{proof}
+
+To disprove existence it suffices to find incompatible shifts at one precision. No bound on the norm or order of the proposed law is needed. Division by $D$ can cost $v_p(D)$ digits. For the average over $S_N$, to compute $t_n$ modulo $p^s$ it suffices to count all the $p$-returns modulo
+$$p^{s+v_p(N!)}$$
+before dividing by $N!$.
+
+Consider the permutation average on $3$ letters for
+$$\Gamma=(\mathbb Z_2*\mathbb Z_2)\times\mathbb Z_2$$
+where $\mathbb Z_2$ denotes the cyclic group of order $2$. The third of the $3$ distinguished involutions commutes with the other $2$. Thus there are relations of length $4$. The denominator $3!=6$ is prime to $5$, so the rational moments are integral at $5$.
+
+{\samepage
+\begin{example}\label{p:walkfive}
+This average admits no realization of finite order on $\mathbf Z_5$ after an invertible affine change. For the identity permutation, a returning word of length $2n$ uses an even number $2k$ of letters from the first factor. These positions form a returning walk on a line and the other positions carry the central letter. Each of the $3$ transpositions allows one constant word at every positive even length, and neither of the $3$-cycles has a fixed letter. The odd moments vanish and for $n\ge1$ we obtain
+$$m_{2n}=\frac16\left(3+\sum_{k=0}^n\binom{2n}{2k}\binom{2k}{k}\right)$$
+There is no element of order $5$, so Lemma~\ref{p:ghost} gives $\tau_j=m_j\ (5)$ since $5\nmid 6$. Now
+$$(m_2,m_4,m_6,m_8)=(1,11/3,24,185)=(1,2,4,0)\ (5)$$
+If an affine change were realizable at finite order on $\mathbf Z_5$, Theorem~\ref{p:finiteghost} would force $\tau_6=\xi\tau_2$ and $\tau_8=\xi\tau_4$ for the same sign $\xi$. The first pair forces $\xi=-1$. The second would give $0=3\ (5)$. The program \texttt{walk.py} independently counts the reduced words up to length $40$ and checks these $4$ residues.
+\end{example}
+\par}
+
+\section{Free walks and the shift test}
+\label{p:windows}
+
+Consider the average over $L\subset S_N$ for an alphabet of $N\ge2$ involutions, retaining $m_n\in\mathbf Z_p$. Throughout this section $p$ is odd, $h=(p-1)/2$ and $q=p^b$ is as in Section~\ref{p:walks}. Assume that $L$ preserves the $p$-return property when $p\mid\#L$.
+
+Let $g_p$ be the least positive length of a freely reduced word on the letters whose product has $p$-power order, allowing order $1$. Here freely reduced means that no adjacent letters coincide. Put $g_p=\infty$ when no such word exists. Below length $g_p$ the $p$-returns are precisely the ordinary returns in the free product $\mathbb Z_2^{*N}$. A walk on $t$ of the free generators has the same counts as a walk on a tree of degree $t$. Write $f_k(t)$ for its number of returns in $2k$ steps.
+
+Suppose the moments have a realization of finite order on $\mathbf Z_p$ after an invertible affine change. If $g_p\le q$, we already have a $p$-return of length at most $q$ with no adjacent repetition. Assume $g_p>q$. Then $t_q=0$ since $q$ is odd and a walk on a tree of odd length cannot return. Hence $\tau_1=0\ (p)$ by Lemma~\ref{p:labels}. We need no assumption on long odd words. By Theorem~\ref{p:finiteghost} and Proposition~\ref{p:origin}, for some $\lambda\in\mathbb F_p^*$ the even limits satisfy
+$$\tau_{2(k+h)}=\lambda\tau_{2k}\ (p)\qquad(k\ge1)$$
+where $\lambda=\pm1$ if $\tau_2\ne0$. Can we disprove this by computing finitely many short returns?
+
+For $t\ge2$ the return counts are the even moments of the Kesten-McKay law for the adjacency operator of the regular tree \cite{Ke,McK}. Write $G_t$ for the series indexed by half-length. With square root of constant term one we have
+$$G_t=\frac{2-t+t\sqrt{1-4(t-1)z}}{2(1-t^2z)} =\sum_{k\ge0} f_k(t)z^k$$
+Indeed each excursion begins with one of $t$ edges, then has a sequence of excursions away from its parent, with $t-1$ choices, before its return step. Thus the series away from the parent is $H=1+(t-1)zH^2$ and $G_t=1/(1-tzH)$. This includes $t=0,1$. For cogrowth series of free products see Kuksov \cite{Ku} and Bell, Liu and Mishna \cite{BLM}. The coefficients $f_k$ are polynomials over $\mathbb Z$ by the excursion recursion, or by grouping the walks by their equality patterns and counting labelings by falling factorials.
+
+For $2kq<g_p$ the free walk computes the residues of the limits. Indeed
+$$\tau_{2k}=\mu_L(f_{kq}(t))\ (p)$$
+by Lemma~\ref{p:labels}. Thus we need to extract every $q$th coefficient of the series for the tree.
+
+Work first with the indeterminate $t$ and put $r=t^q$. Extracting multiples of $q$ gives the formal identity over $\mathbb F_p[t]$
+$$\sum_{k\ge0} f_{kq}(t)z^k= \frac{1-t/2}{1-r^2z} \left(1-\frac{r(r-2)z}{\sqrt{1-4(r-1)z}}\right) +\frac{t/2}{\sqrt{1-4(r-1)z}}$$
+In fact put $A=4(t-1)$ and write $\sqrt{1-Az}=(1-Az)^{(q+1)/2}/\sqrt{1-A^qz^q}$. The coefficients at $kq$, $k\ge1$, of $t(1-Az)^{(q+1)/2}/(1-t^2z)$ equal
+$$t^{2kq+1}(1-A/t^2)^{(q+1)/2} =r^{2k-1}(r-2)(t-2)$$
+Its constant term is $t$. Summation gives the claimed series.
+
+Set $h=(p-1)/2$. $2$ useful coefficients are
+$$f_q(t)=2r-t,\qquad f_{(h+1)q}(t)=(2-t)r$$
+For the second identity replace the reciprocal square root in the series for the indices divisible by $q$ through degree $p-1$ by $(1-4(r-1)z)^h$. The coefficient at $h+1$ of the factor multiplying $1-t/2$ becomes
+$$r^{2h+2}-r(r-2)r^{2h} \left(1-\frac{4(r-1)}{r^2}\right)^h =r^{p+1}-r(r-2)^p=2r$$
+All calculations with denominators in the indeterminate give polynomial identities, valid also at zero.
+
+The series has 2 kinds of terms. One gives rational functions whose poles away from infinity correspond to squares in $\mathbb F_p^*$. The other involves square roots, whose contribution to the shift we must determine. To separate them write, in the quotient of Lemma~\ref{p:fixed},
+$$e_u=1-(r-u)^{p-1},\qquad A_u=\mu_L((1-t/2)e_u),\qquad B_u=\mu_L((t/2)e_u)$$
+for $u\in\mathbb F_p$. The $e_u$ are orthogonal idempotents summing to one, with $re_u=ue_u$. This follows by evaluating polynomials in $r$ at all $p$ residues, since $r^p-r$ has simple roots as a polynomial in $r$. We emphasize that $t$ itself need not take the scalar value $u$ on the component $e_u$. For instance at $L=S_p$ we have $\mu_L(r)=2$ and $\mu_L(t)=1$ modulo $p$.
+
+Put $a_k=\mu_L(f_{kq})$ in $\mathbb F_p$. These are the trial values of $\tau_{2k}$, valid up to $2kq<g_p$. By the extraction formula just proved we have
+$$H(z)=\sum_{k\ge0}a_kz^k=\sum_{u\in\mathbb F_p}\left[\frac{A_u}{1-u^2z}+\left(B_u-\frac{Z_uz}{1-u^2z}\right)\frac1{\sqrt{1-4(u-1)z}}\right]$$
+where $Z_u=u(u-2)A_u$. We give an exact test of the shift by looking at a segment of the series of length quadratic in $p$. The argument uses blocks of $p$ coefficients, avoiding a product over all choices of signs for the square roots.
+
+{\samepage
+\begin{lemma}\label{p:blocks}
+Let $D(z)=(1-z^h)H(z)$ and $D_n=[z^n]D(z)$. For $u\ne1$, the expression
+$$P_u(z)=(1-z^h)\left(B_u-\frac{Z_uz}{1-u^2z}\right)(1-4(u-1)z)^h$$
+is a polynomial of degree at most $p-1$. Write $P_{uj}=[z^j]P_u(z)$ and $c_k=\binom{2k}{k}$. Then
+$$D_{pk+j}=c_k\sum_{u\ne1}(u-1)^kP_{uj}\qquad(k\ge1,\ 0\le j<p)$$
+In particular the entire block $k=h+1$ vanishes.
+\end{lemma}
+\par}
+
+\begin{proof}
+For $u\ne0$ the linear denominator divides $1-z^h$ since $u^{2h}=1$. For $u=0$ we have $Z_u=0$. Hence the purely rational terms in $D$, including the terms indexed by $u=1$, are polynomials of degree at most $h$. The same cancellation proves the degree assertion for $P_u$. In $\mathbb F_p[[z]]$ we have
+$$\frac1{\sqrt{1-4xz}}=(1-4xz)^h\sum_{k\ge0} c_k x^kz^{pk}\qquad(x\in\mathbb F_p)$$
+by raising the linear polynomial to its $p$th power. Each product with $P_u$ contributes to position $pk+j$ only through its coefficient at $j$. Finally $p\mid c_{h+1}$, since $2(h+1)=p+1$ and $h+1<p$.
+\end{proof}
+
+The vanishing block makes room for a useful simplification. Even though the unknown multiplier $\lambda$ may be different from $1$, consistency up to that block forces the ordinary shift with multiplier $1$ on the same range. Can this happen with a nonzero square root term?
+
+{\samepage
+\begin{lemma}\label{p:triangular}
+If $D_{pk+j}=0$ for $1\le k\le h$ and $0\le j\le h$, then
+$$B_u=Z_u=0\qquad(u\ne1)$$
+provided $Z_0=Z_2=0$, as is the case here.
+\end{lemma}
+\par}
+
+\begin{proof}
+Put $x=u-1$ and, for $s\ge1$, write
+$$\beta_s=\sum_{u\ne1}x^sB_u,\qquad \zeta_s=\sum_{u\ne1}x^sZ_u$$
+In the first sum $x$ takes at most $2h$ distinct nonzero values. In the second it takes at most $2h-2$, since $x=\pm1$ contributes zero. Thus $2h$ and $2h-2$ consecutive zero moments, respectively, suffice by Vandermonde inversion.
+
+For $0\le j\le h$ the coefficient of $z^j$ in $(1-4xz)^h$ is $c_jx^j$ by the series identity in Lemma~\ref{p:blocks}. For $1\le j\le h$ put
+$$Q_j(x)=\sum_{i=0}^{j-1} c_i x^i(1+x)^{2(j-1-i)}=\sum_{d=0}^{2j-2}Q_{jd}x^d$$
+This polynomial is monic of degree $2j-2$ by its term at $i=0$. Expanding $P_u$ at $0$ gives, since $c_k$ is nonzero for $1\le k\le h$,
+$$\beta_k=0,\qquad c_j\beta_{k+j}=\sum_{d=0}^{2j-2}Q_{jd}\zeta_{k+d}+\delta_{jh}\beta_k\qquad(1\le k,j\le h)$$
+In particular $2\beta_{k+1}=\zeta_k$. This gives the first $h$ zeros of $\beta$ and the first $h-1$ zeros of $\zeta$.
+
+Suppose first $h\ge3$. At step $j$ for $2\le j\le h$ we know vanishing through indices $h+j-2$ and $h+2j-5$, respectively. Use the equations in the following order.
+
+\begin{enumerate}
+\item At $(h-2,j)$ the left side vanishes. Monicity gives $\zeta_{h+2j-4}=0$.
+\item At $(h,j-1)$ all terms on the right now vanish. This gives $\beta_{h+j-1}=0$.
+\item At $(h-1,j)$ the left side vanishes by the preceding step, giving $\zeta_{h+2j-3}=0$.
+\end{enumerate}
+
+We reach $\beta_{2h-1}$ and $\zeta_{3h-3}$. Thus all the $Z_u$ with $u\ne1$ vanish. The equation at $(h,h)$ supplies $\beta_{2h}=0$ as well.
+
+For $h=1$ there are no $\zeta$ terms and both $\beta_1,\beta_2$ vanish. For $h=2$ the possible $x$ in the second sum are $\pm2$ in $\mathbb F_5$, so $\zeta_3=4\zeta_1=0$. Using $Q_2=1+4x+x^2$ we obtain
+$$6\beta_3=\zeta_1+4\zeta_2+\zeta_3=8\beta_3$$
+whence $\beta_3=\zeta_2=0$. The equation at $(2,2)$ gives $\beta_4=0$. In each case Vandermonde inversion proves the claim.
+\end{proof}
+
+We can now decide whether any length of the free walk contradicts the required shift modulo $p$. For an actual quotient the argument works until the first extra $p$-return, which gives the short word we seek.
+
+{\samepage
+\begin{theorem}\label{p:window}
+Put $T=p(h+1)+h-1$. For the coefficients $a_k$ of $H$ the following conditions are equivalent.
+\begin{enumerate}
+\item For some $\lambda\in\mathbb F_p^*$ we have $a_{k+h}=\lambda a_k$ for $1\le k\le T-h$.
+\item We have $B_u=0$ for $u\ne1$, and $A_u=0$ outside $\{0,1,2\}$.
+\item The identity $a_{k+h}=a_k$ holds for every $k\ge1$.
+\end{enumerate}
+If these conditions fail, any realization as above forces $g_p\le(p^2+2p-3)q$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Under the first assumption, $D_{n+h}=\lambda D_n$ for $h<n\le T-h$. The last $h$ terms, beginning at $p(h+1)$, vanish by Lemma~\ref{p:blocks}. Descending by $h$ proves $D_n=0$ for $h<n\le T$. Lemma~\ref{p:triangular} gives the second condition. Conversely, under this condition the series is
+$$H(z)=A_0+B_1+A_1\frac{1+z}{1-z}+\frac{A_2}{1-4z}$$
+so every positive coefficient is $2A_1+4^kA_2$ at index $k$. Since $4^h=1$, this proves the third condition, which implies the first. Finally $g_p>2Tq$ would imply that all trial values through $T$ are valid, forcing the first condition by the finite spectrum theorem. As $2T=p^2+2p-3$, this proves the bound.
+\end{proof}
+
+The short word condition only requires a few fixed point statistics of $L$. For large primes there is an especially direct interpretation.
+
+{\samepage
+\begin{corollary}\label{p:transitive}
+Assume $p\nmid\#L$. The shift test of Theorem~\ref{p:window} fails precisely when for some $u\ne0,1$ in $\mathbb F_p$ the number
+$$\#\{\sigma\in L:t(\sigma)=u\ (p)\}$$
+is prime to $p$. In particular, if $L$ acts transitively and has $s$ orbits on ordered pairs of letters, the test fails for $s\ne1\ (p)$. If $s\ne1,3\ (p)$ we have the stronger conclusion $g_p\le p+1$ under the same realization hypothesis.
+\end{corollary}
+\par}
+
+\begin{proof}
+Here $q=1$. At residue $u$, $B_u$ is $u/2$ times the indicated count divided by $\#L$, and $A_u$ uses $1-u/2$. This gives the first assertion. If the test passes, $\mu_L(t^2-t)=0$ modulo $p$. Transitivity gives $\mu_L(t)=1$ and the ordered pairs give $\mu_L(t^2)=s$. Finally the trial coefficients at $1$ and $h+1$ are $1$ and $2-s$ respectively. If valid, the first is nonzero and the second must be its positive or negative.
+\end{proof}
+
+For instance, any doubly transitive group with order prime to $p$ gives $s=2$, and the bound $p+1$ holds. The bound also has a useful variant in the opposite case of a regular action, where each pair of letters determines a unique group element sending the first to the second. Such an action has $N$ group elements. Only the identity contributes to any positive moment. This case allows us to see a distinction between the bounds $p+1$ and $p+3$.
+
+{\samepage
+\begin{proposition}
+For a regular action, under the assumptions of this section, a realization forces the following bounds.
+\begin{enumerate}
+\item If $p\mid N$ then $g_p\le(p+1)q$.
+\item If $N\ne0,1,3\ (p)$ then $g_p\le p+1$.
+\item If $N=3\ (p)$ and $p>3$ then $g_p\le p+3$. The free coefficients pass the test at length $p+1$ in this case.
+\end{enumerate}
+For $N=1\ (p)$ the free coefficients pass the entire shift test modulo $p$.
+\end{proposition}
+\par}
+
+\begin{proof}
+For $p\mid N$ we have $q\ge p$. The only fixed point count contributing to positive powers is $N$ with weight $1/N$. In particular $\mu_L(r)=N^{q-1}=0\ (p)$ and $\mu_L(tr)=N^q=0\ (p)$. This gives trial values $-1,0$ at $1,h+1$, an impossible pair. For $p\nmid N$ apply Corollary~\ref{p:transitive} with $s=N$.
+
+It remains to examine $N=3\ (p)$ for $p>3$. We then have $a_1=1$, $a_{h+1}=-1$ and $a_2=2N-1=5\ (p)$, counting the $2$ types of returns in $4$ steps. The only possible multiplier is $-1$. As $h+2<p$, in the extraction formula with $q=1$ the reciprocal square root through degree $h+2$ can be replaced by a polynomial of degree $h$. Multiplication by $1-t^2z$ leaves a polynomial of degree at most $h+1$ through this range. Thus
+$$a_{h+2}=N^2a_{h+1}=-9\ (p)$$
+which differs from $-5$ for every odd prime. When $N=1\ (p)$ only the residues $0,1$ occur and the corollary gives the final assertion.
+\end{proof}
+
+For $p\mid N$ the first bound uses the largest order of a $p$-element, which can vary for regular actions of the same size. At $N=p^d$ it gives $(p+1)p^d$ for the cyclic action and $(p+1)p$ for the elementary abelian one. The underlying average of return counts is the same. If all relabelings are allowed one can therefore use the second action for the estimate, regardless of the initial choice of a regular group.
+
+\section{Short words in involutions}
+
+We now take $L=S_N$, with the hypotheses of Section~\ref{p:windows}. Thus $q=p^b$ with $b=[\log_p N]$. We keep $h=(p-1)/2$ and $r=t^q$. Write $\mu_N$ for $\mu_{S_N}$, using $\mu_0(F)=F(0)$ when the alphabet is empty. The digits of $N$ enter the calculation through the trial coefficients. To see why, put
+$$M_k(n)=\mu_n(t^{kq})\ (p),\qquad 0\le n\le N,\quad 0\le k<p$$
+where the exponent $q$ is held fixed as $n$ changes. We write $M_k(n)=0$ for negative $n$. Thus $M_0(n)=1$ for $n\ge0$. At the ordinary moment level we have no simple expression in the base $p$ digits. After the extraction in Section~\ref{p:windows} it is enough to know these $p$ residues.
+
+{\samepage
+\begin{lemma}\label{p:digitmoments}
+The fixed point averages satisfy, for $n\ge0$ and $1\le k<p$,
+$$M_k(n)=\sum_{j=0}^{k-1}\binom{k-1}{j}M_j(n-1)+\sum_{i=1}^b M_{k-1}(n-p^i)$$
+in $\mathbb F_p$. If $\delta=1$ at $N=q$ and $0$ otherwise, the first $2$ trial coefficients for the shift test are
+$$a_1=2b+1,\qquad a_{h+1}=b+\delta$$
+in the same field.
+\end{lemma}
+\par}
+
+\begin{proof}
+Use the falling factorial $(t)_d=t(t-1)\ldots(t-d+1)$, with $(t)_0=1$. Mark $d$ ordered distinct fixed letters and permute the remaining ones. This gives
+$$\mu_n((t)_d F(t))=\mu_{n-d}(F(t+d))$$
+with the right side interpreted as zero if $n<d$. The identity holds before reduction. In particular it involves no division by the residue of $n!$.
+
+Modulo $p$ we have $(t)_{p^i}=(t^p-t)^{p^{i-1}}=t^{p^i}-t^{p^{i-1}}$ for $i\ge1$, by grouping factors in blocks of $p$. Hence
+$$r=t+\sum_{i=1}^b(t)_{p^i}$$
+Multiply this identity by $r^{k-1}$ and apply the marking formula. Shifting $t$ by $1$ changes $r$ to $r+1$, while shifting by $p^i$ leaves $r$ unchanged. The recursion follows immediately.
+
+At $k=1$ the answer counts the powers $1,p,\ldots,q$ not exceeding $n$. Thus $\mu_N(r)=b+1$ and $\mu_N(tr)=1+M_1(N-1)=b+2-\delta$. Substitute these values in $f_q=2r-t$ and $f_{(h+1)q}=(2-t)r$.
+\end{proof}
+
+The $p-1$ tests at rank $N-1$ have a slightly different meaning from the tests at rank $N$. The former control the coefficients $B_u$ in the square root formula, and the latter control the sum $A_u+B_u$.
+
+{\samepage
+\begin{proposition}\label{p:momenttest}
+The free coefficients pass the shift test of Theorem~\ref{p:window} if and only if
+$$M_k(N-1)=0\quad(1\le k<p),\qquad M_k(N)-3M_{k-1}(N)+2M_{k-2}(N)=0\quad(3\le k<p)$$
+in $\mathbb F_p$. The second list is empty for $p=3$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Write $\nu_n$ for the reduced functional on functions on $\mathbb F_p$ given by $f\to\mu_n(f(r))$. This is well defined since $r^p=r$ modulo the kernel in Lemma~\ref{p:fixed}, using that $p^b$ is a multiple of the corresponding power for $n\le N$. The marking identity gives
+$$2\sum_u B_u f(u)=\mu_N(tf(r))=\mu_{N-1}(f(r+1))$$
+Thus the vanishing of the $B_u$ off $1$ means exactly that $\nu_{N-1}$ is evaluation at $0$. The monomials of degrees $0,\ldots,p-1$ form a basis, so this is the first list of conditions.
+
+Under this assumption it remains to have $\nu_N$ supported on $\{0,1,2\}$. This means vanishing on functions divisible by $x(x-1)(x-2)$. Every function vanishing on these $3$ points has a representative of degree $<p$ divisible by this polynomial, by ordinary division. Applying the functional to its multiples by $1,x,\ldots,x^{p-4}$ proves the assertion, with no such multiples needed at $p=3$.
+\end{proof}
+
+We proceed to compress the second list of conditions to a single digit sum. Let $s_p(n)$ be the sum of the base $p$ digits of $n$.
+
+{\samepage
+\begin{lemma}\label{p:jump}
+For $n\ge1$ with $n\le N$ the difference $M_k(n)-M_k(n-1)$ vanishes for $k<s_p(n)$ in the range $0\le k<p$. At $k=s_p(n)<p$, writing $n=\sum_{i=0}^b n_i p^i$, the difference equals
+$$\frac{k!}{\prod_{i=0}^b n_i!}$$
+in $\mathbb F_p$, and in particular is nonzero.
+\end{lemma}
+\par}
+
+\begin{proof}
+By the falling factorial rule the difference is the coefficient of $(t)_n$ in $r^k$. In the multinomial expansion using Lemma~\ref{p:digitmoments} take $d_i$ factors $(t)_{p^i}$ for $i\ge1$ and $d_0$ factors $t$. The product of the former is $(t)_m$ with $m=\sum_{i\ge1}d_i p^i$, since $(t)_{ap}(t)_{cp}=(t)_{(a+c)p}$ modulo $p$. Expand $t^{d_0}$ in falling factorials of lengths $j\le d_0$, the leading coefficient being $1$. As $m$ is a multiple of $p$, multiplication gives lengths $m+j$. These have digit sums at most $k$, and equality requires $j=d_0$. No carry is possible since $k<p$. Thus at equality precisely the choice $d_i=n_i$ contributes, with the displayed multinomial coefficient.
+\end{proof}
+
+To locate the first possible exceptional ranks we need the first few values of the recursion. There is also a version convenient for very large $N$. Define $P_k(d)$ as the $k$th moment of $t^{p^d}$ under the functional that takes every falling factorial to $1$, or equivalently under $\mu_n$ for any $n\ge kp^d$. For $d\ge0$ these polynomials in $d$ satisfy
+$$P_k(d)=\sum_{j=0}^k\binom{k}{j}B_j^{\rm Bell} d^{k-j}$$
+where $B_j^{\rm Bell}$ counts all partitions of $j$ points. Indeed the functional gives $t^j$ this value by expanding in falling factorials. In the expansion of $(t+\sum_{i=1}^d(t)_{p^i})^k$, every factor from the sum can be removed by marking, since the argument shifts by a multiple of $p$. Each removed factor gives $d$ choices. This proves the formula in $\mathbb F_p$, including $P_0=1$. In low degrees we have
+$$P_1(d)=d+1,\qquad P_2(d)=(d+1)^2+1,\qquad P_3(d)=(d+1)^3+3(d+1)+1$$
+by the first Bell numbers. We use $P_3$ only for $p\ge5$.
+
+If $b\ge1$ and $m<q$, the rank $q+m$ permits at most one factor $(t)_q$ to contribute in the expansion of $r^k$. Indeed the square of this factor equals $(t)_{2q}$ modulo $p$. Below $q$ we may replace $r$ by $t^{q/p}$, since their difference is $(t)_q$. The terms with no factor $(t)_q$ have degree at most $kq/p<q$ and therefore give $P_k(b-1)$. The terms with one such factor are evaluated by marking. We obtain
+$$M_k(q+m)=P_k(b-1)+kM_{k-1}(m)\qquad(0\le m<q,\ 1\le k<p)$$
+As usual $q+m\le N$ is understood. When $n\ge kq$ we simply have $M_k(n)=P_k(b)$. The same computations apply with a smaller leading power whenever the rank is below $q$.
+
+{\samepage
+\begin{theorem}\label{p:short}
+Consider $S_N$ for $N\ge2$ and an odd prime $p$. Suppose all $m_n$ are integral at $p$ and an invertible affine change has a finite-order realization on $\mathbf Z_p$. Put $b=[\log_p N]$, $q=p^b$ and $\delta=1$ if $N=q$, zero otherwise.
+\begin{enumerate}
+\item For $p>N$ one has $g_p\le p+1$, without a relabeling hypothesis. For $p\le N$ assume that permutations of the letters preserve $p$-returns. Then
+$$g_p\le(p+1)q$$
+whenever $b+\delta\ne\pm(2b+1)\ (p)$.
+\item Under the same hypotheses we have
+$$g_p\le(p^2+2p-3)q$$
+unless $M_k(N-1)=0$ for every $1\le k<p$ and, for $p\ge5$, also $s_p(N)\ge p$. In particular the bound holds whenever $N\le p^{p-1}+p^{p-2}$.
+\item The exceptional ranks in part $2$ are exactly those for which the free coefficients pass the entire shift test modulo $p$. At every such rank $a_k=-1$ in $\mathbb F_p$ for all $k\ge1$.
+\end{enumerate}
+\end{theorem}
+\par}
+
+\begin{proof}
+If $g_p>(p+1)q$, Lemma~\ref{p:digitmoments} gives $\tau_2=2b+1$ and $\tau_{p+1}=b+\delta$ modulo $p$. These residues must agree up to sign, since $\tau_2\ne0$ gives $\xi=\pm1$ in Theorem~\ref{p:finiteghost} and $\tau_2=0$ forces $\tau_{p+1}=0$. At $p>N$ the pair is $(1,0)$ and Lemma~\ref{p:ghost} applies directly. This proves part $1$.
+
+Suppose now that $M_k(N-1)=0$ for every $1\le k<p$. We can assume $b\ge1$, since $M_1(N-1)=1$ for $2\le N<p$. At $N=q$ the first $2$ moments at $N-1$ are $b,b^2+1$ by the formulas for $P_k(b-1)$. They cannot both vanish. For $N>q$ the first requires $b+1=0\ (p)$. If $N-1\ge2q$, the second equals $(b+1)^2+1=1$, again impossible.
+
+Consequently $N-1=q+m$ with $0\le m<q$. Let $d$ count the powers $1,p,\ldots$ not exceeding $m$. Applying the formula at $q+m$ gives
+$$0=M_2(N-1)=b^2+1+2d=2+2d\ (p)$$
+so $d=-1\ (p)$. In particular $b,d\ge p-1$, whence $N\ge p^{p-1}+p^{p-2}+1$. At $p=3$ the first list of Proposition~\ref{p:momenttest} is already sufficient, and $h=1$ gives $a_k=a_1=-1$ for all positive $k$.
+
+For $p\ge5$ use the third moment. We have
+$$0=M_3(N-1)=P_3(b-1)+3M_2(m)=-3+3M_2(m)\ (p)$$
+Hence $M_2(m)=1$. If $m\ge2p^{d-1}$ the moment would be $P_2(d-1)=d^2+1=2$. Thus $p^{d-1}\le m<2p^{d-1}$. In particular $m+1$ is strictly between $p^{d-1}$ and $p^d$, so it is not a power of $p$. Since $d\le b$, we get $s_p(N)=1+s_p(m+1)\ge3$.
+
+Lemma~\ref{p:jump} now implies $M_1(N)=M_2(N)=0$. Under the second list of Proposition~\ref{p:momenttest} every subsequent moment through $p-1$ must then vanish. This happens precisely when $s_p(N)\ge p$, by the same lemma. In this case $\nu_N$ is evaluation at $0$, so $B_1=1/2$, $A_0=1$, $A_1=-1/2$ and all other weights vanish. The formula in the proof of Theorem~\ref{p:window} gives $a_k=-1$ for $k\ge1$. This proves both the characterization and the bound.
+\end{proof}
+
+The program \texttt{moments5.py} checks the free return series by radial walks and verifies the first $2$ residues by full permutation averaging. The program \texttt{blocks.py} compares the complete finite test with the digit recursion. It also checks the ranks of the linear systems in Lemma~\ref{p:triangular} by expanding the series directly.
+
+The short word test combines the walk formula with the restriction on the spectrum. Rotation gives the limiting counts, and the unit ball gives the finite set of possible residues.
+
+\begin{center}
+\hypersetup{linkcolor=linkred}
+\begin{tikzpicture}[font=\small,box/.style={draw,rounded corners=2pt,align=center,inner sep=4pt,text width=.245\linewidth},edge/.style={-{Stealth},thick}]
+\node[box] (a) at (0,0) {\hyperref[p:ghost]{Rotation orbits}};
+\node[box] (b) at (0,-1.65) {\hyperref[p:integral]{Unit ball}};
+\node[box] (c) at (4.9,-.825) {\hyperref[p:finiteghost]{Finite spectrum}};
+\node[box,dashed,draw=citeblue] (d) at (9.8,0) {Walk model\\\cite{GL}};
+\node[box,thick,fill=gray!10] (e) at (9.8,-1.65) {\hyperref[p:short]{Short words}};
+\draw[edge] (a) to (c); \draw[edge] (b) to (c); \draw[edge] (c) to (e);
+\draw[edge] (d) to (e);
+\end{tikzpicture}
+\end{center}
+
+\section{Exceptional ranks}
+
+The exceptional cases are not isolated. A single prime admits arbitrarily large ranks at which no comparison with the free coefficients modulo $p$ detects a failure. The construction illustrates how the different digits enter the conditions successively.
+
+{\samepage
+\begin{theorem}\label{p:infinite}
+For every odd prime $p$ there exist unique residues $c_1,\ldots,c_{p-1}$ modulo $p$ with the following property. For every choice of integers
+$$b_1>b_2>\ldots>b_{p-1}\ge1,\qquad b_i=c_i\ (p)$$
+and every integer $1\le w<p^{b_{p-1}}$, the rank
+$$N=p^{b_1}+\ldots+p^{b_{p-1}}+w$$
+is exceptional in Theorem~\ref{p:short}. The initial residues are $c_1=-1$ and $c_2=-2$.
+\end{theorem}
+\par}
+
+\begin{proof}
+The digit sum of $N$ is at least $p$. In $N-1$ the first $p-1$ nonzero digits are still $1$, in the indicated positions. For $1\le k<p$ apply the recursion at a leading digit $1$ successively to the first $k$ powers of $p$. This gives
+$$M_k(N-1)=\sum_{j=1}^k\frac{k!}{(k-j+1)!}P_{k-j+1}(b_j-1)+k!$$
+since the last remaining zeroth moment equals $1$. Thus at stage $k$ we have an affine expression in $b_k$ with coefficient $k!$, a unit. The other terms involve only $b_1,\ldots,b_{k-1}$. The first equation is $b_1+1=0$ and the second is $b_1^2+1+2b_2+2=0$. This gives the stated first residues and determines all subsequent ones. Conversely any such sequence of residues can be represented by positive strictly decreasing integers, choosing them from the last to the first. Theorem~\ref{p:short} proves the assertion and uniqueness.
+\end{proof}
+
+For $p\ge5$ the exceptional ranks are concentrated near specific powers. For fixed $b\ge1$ a necessary condition is $b=-1\ (p)$, and the proof gives
+$$N=1+p^b+m,\qquad p^{d-1}\le m<2p^{d-1},\qquad 1\le d\le b,\quad d=-1\ (p)$$
+Thus among the $(p-1)p^b$ ranks with this leading position the exceptional proportion is at most $1/[p(p-1)(1-p^{-p})]$, by summing the lengths of these intervals. In particular a finite test works on a large fraction of ranks even far beyond $p^{p-1}$. For $p=5$ the first exception is $N=801$. In fact $N-1=625+125+50$. The recursions give the following short computation in $\mathbb F_5$.
+\begin{center}
+{\samepage
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+$n$ & $M_1(n)$ & $M_2(n)$ & $M_3(n)$ & $M_4(n)$\\ \hline
+$50$ & $3$ & $0$ & $0$ & $2$\\ \hline
+$175$ & $4$ & $1$ & $2$ & $1$\\ \hline
+$800$ & $0$ & $0$ & $0$ & $0$\\ \hline
+\end{tabular}
+\par}
+\end{center}
+Here $s_5(801)=5$. To check minimality note that $b=4$, $d=4$ are forced for an earlier exception. Write $N-1=625+125+l$. The condition $M_2(125+l)=1$ requires exactly $3$ powers of $5$ at most $l$, so $25\le l<125$. Then $M_4(N-1)=0$ requires $M_2(l)=0$, since $P_4(3)=7$ and $P_3(2)=-13$ modulo $5$. For $25\le l<50$ we get $M_2(l)=2M_1(l-25)$ modulo $5$. This vanishes only at $l=25$, which gives $s_5(N)=4$. This proves minimality. For $50\le l<125$ we have $M_1(l)=3$ and $M_2(l)=P_2(2)=0\ (5)$, as at $l=50$. The digits of $N-1$ start with $1,1,a$ where $2\le a\le4$. Hence $s_5(N)\ge5$ except at the carry $N=875$. Thus the complete list below $5^5$ is
+$$801\le N\le874$$
+with $74$ exceptional ranks.
+
+At $p=3$ we obtain a complete list of intervals. The first and second moments already suffice. From the proof of Theorem~\ref{p:short} the exceptional ranks are precisely
+$$3^b+3^{d-1}<N\le3^b+3^d,\qquad 1\le d\le b,\quad b=d=-1\ (3)$$
+The first interval consists of $13,\ldots,18$. Here all positive even limits for the free walk reduce to $-1$. Does an extra digit of precision distinguish them?
+
+{\samepage
+\begin{proposition}
+Under the assumptions of Theorem~\ref{p:short}, at $p=3$ we have $g_3\le108$ for $N=13,16,17,18$ and $g_3\le216$ for $N=14$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Write $y_k=\mu_N(f_{27k})$ modulo $9$. By Lemma~\ref{p:labels} these are the residues of $\tau_{2k}$ as long as $54k<g_3$. We compare $y_1,y_2$ at the first $6$ exceptional ranks.
+
+Averaging over the integers before reducing modulo $9$ gives
+$$\begin{array}{|c|c|c|c|c|c|c|}\hline
+N & 13 & 14 & 15 & 16 & 17 & 18\\ \hline
+y_1 & 8 & 8 & 5 & 5 & 5 & 2\\ \hline
+y_2 & 5 & 8 & 5 & 2 & 2 & 8\\ \hline
+\end{array}$$
+At $N=14$ we also have $y_4=5$. To obtain the entries, start the radial count on $t$ letters with $v_{0,0}=1$, the other entries zero. For $t\ge1$ the updates are
+$$v_{n+1,0}=v_{n,1},\qquad v_{n+1,1}=tv_{n,0}+v_{n,2},\qquad v_{n+1,j}=(t-1)v_{n,j-1}+v_{n,j+1}\quad(j\ge2)$$
+since each point off the origin has one neighbor closer to it. For $t=0$ all positive counts vanish. Multiply each $v_{54k,0}$ by $\binom Nt D_{N-t}$ where $D_i$ counts derangements, given by $D_0=1$, $D_1=0$ and $D_i=(i-1)(D_{i-1}+D_{i-2})$. Sum over $t$ and divide by $N!$. The program \texttt{blocks.py} implements these computations.
+
+If the claimed bound failed, all entries used for that rank would be valid. The nonzero residue $\tau_2=-1\ (3)$ forces $\xi=1$ because $\xi=\pm1$ and $\tau_4=\tau_2\ (3)$. Thus all valid entries in the column must be equal modulo $9$. The discrepancies give the bounds.
+\end{proof}
+
+At $N=15$ one additional difficulty appears. The first pair agrees even at precision $3$. Instead of enlarging the list of indices we can increase the precision once more.
+
+{\samepage
+\begin{corollary}
+With the hypotheses of Theorem~\ref{p:short}, at the prime $3$ we have
+$$g_3\le972\qquad(2\le N\le243)$$
+In particular this applies to arbitrary affine changes with no assumption on odd moments.
+\end{corollary}
+\par}
+
+\begin{proof}
+For $N\le242$ the largest possible $q$ is $81$ and the coefficient $p^2+2p-3$ is $12$. Among these ranks the only exceptions are $13,\ldots,18$. At $N=243$ we have $b=5$ and $\delta=1$, so the bound $4q$ applies. By the preceding proposition we need only handle $N=15$.
+
+In this case suppose $g_3>972$. Since $b=2$, the trial values for $\tau_2$ and $\tau_4$ at precision $s$ use the half-lengths $j=3^{s+1}$ and $2j$. Here are the values computed as integers before reduction modulo $3^s$.
+\begin{center}
+{\samepage
+\begin{tabular}{|c|c|c|c|}
+\hline
+$s$ & $j$ & $\mu_{15}(f_j)$ & $\mu_{15}(f_{2j})$\\ \hline
+$1$ & $9$ & $2$ & $2$\\ \hline
+$2$ & $27$ & $5$ & $5$\\ \hline
+$3$ & $81$ & $14$ & $14$\\ \hline
+$4$ & $243$ & $41$ & $14$\\ \hline
+\end{tabular}
+\par}
+\end{center}
+For an efficient verification use the square root formula for $G_t$ in Section~\ref{p:windows}. Multiplying by $1-t^2z$ and expanding the square root gives the recurrence
+$$f_0(t)=1,\qquad f_k(t)=t^2f_{k-1}(t)-t(t-1)^k\frac1k\binom{2k-2}{k-1}\qquad(k\ge1)$$
+at each $0\le t\le15$. Apply the same derangement counts as above and divide by $15!$. The program \texttt{blocks.py} gives the entries in the table. The first row forces the multiplier to be $1$ and the fourth contradicts it. This proves the claimed bound.
+\end{proof}
+
+We finish by computing how often the first test is silent. Write $E_p(b)$ for the number of exceptional ranks in Theorem~\ref{p:short} among
+$$p^b\le N<p^{b+1}$$
+for $b\ge1$. We have already seen that $E_p(b)=0$ unless $b=-1\ (p)$. On this last sequence the exceptional proportion has a strictly positive limit, computable using only a finite number of digits for each prime. To make the procedure explicit we first give a version of the recursion allowing arbitrary leading digits.
+
+{\samepage
+\begin{lemma}\label{p:leading}
+Suppose $n=ap^d+l\le N$, with $d\ge1$, $1\le a<p$ and $0\le l<p^d$. For $0\le k<p$ we have
+$$M_k(n)=\sum_{j=0}^{\min(a-1,k)}\binom{k}{j}P_{k-j}(d-1)+\binom{k}{a}M_{k-a}(l)$$
+where the last term is absent if $k<a$. In particular the first $k$ nonzero digits and their positions modulo $p$ determine $M_k(n)$ if those digits all have positive positions.
+\end{lemma}
+\par}
+
+\begin{proof}
+Put $Q=p^d$. We may replace $r$ by $t^Q$ for the average at rank $n$, since $n<pQ$ and the discarded factorials have lengths at least $pQ$. In fact multiplying such a factorial by any polynomial gives average zero by marking. Now expand the $k$th power of $t^{Q/p}+(t)_Q$. With $j$ copies of the last summand the factorial is $(t)_{jQ}$. It gives zero for $j>a$. Otherwise we are left after marking with the average at rank $(a-j)Q+l$ of the power $(t^{Q/p})^{k-j}$. Its degree is strictly less than $Q$. For $j<a$ this gives the full value $P_{k-j}(d-1)$, while at $j=a$ the average is $M_{k-a}(l)$. Each recursive step lowers the order by at least $1$, proving the last assertion.
+\end{proof}
+
+For example, with $p=5$ the first $2$ nonzero digits $1,1$ of $800$ leave only orders up to $2$ to look at. The next digit $2$ already suffices. For arbitrary $p$, stop as soon as the sum of the digits examined reaches $p-1$. At this point no further order above zero occurs. Zeros between the digits enter the rule only through the positions of the nonzero digits modulo $p$.
+
+The following description of the limit involves a finite list. Form the strings of digits $a_1,\ldots,a_s$ with
+$$1\le a_i\le p-1,\qquad \sum_{i<s}a_i<p-1\le\sum_{i\le s}a_i$$
+so $s\le p-1$. Attach to each string the gaps $g_2,\ldots,g_s$ chosen independently in $\{1,\ldots,p\}$. Use the positions $d_1=-1$, $d_i=d_{i-1}-g_i$ modulo $p$. Keep the string and its gaps precisely when the recursion of Lemma~\ref{p:leading}, with digits $a_i$ at these positions, gives zero at orders $1,\ldots,p-1$. The computation uses the polynomials $P_k(d_i-1)$ in the residue field and stops at order zero. Thus negative representatives for the positions cause no problem.
+
+{\samepage
+\begin{theorem}\label{p:proportion}
+For fixed odd $p$ the limit
+$$\lim_{\substack{b\to\infty\\b=-1\ (p)}}\frac{E_p(b)}{(p-1)p^b}=\frac1{p-1}\sum_{\text{kept strings and gaps}}\prod_{i=2}^s\frac{p^{-g_i}}{1-p^{-p}}$$
+exists and is a strictly positive rational number. At $p=3,5$ its values are respectively $9/26$ and $14453125/476379541$.
+\end{theorem}
+\par}
+
+\begin{proof}
+First replace the range of $N-1$ by $p^b\le N-1<p^{b+1}$. This changes at most $2$ endpoints. For $p\ge5$ ignore temporarily the condition $s_p(N)\ge p$. This affects only $O_p((b+1)^{p-1})$ ranks, since a number with digit sum at most $p-1$ is a sum of at most $p-1$ powers of $p$. Their proportion goes to zero.
+
+Under uniform counting on this new interval the leading digit of $N-1$ is uniform on $\{1,\ldots,p-1\}$, and the next $b$ digits are independent uniform choices from $\{0,\ldots,p-1\}$. Stop at the first time the sum reaches $p-1$. Apart from a proportion tending to zero, we stop before the units position. Indeed, failing to do so requires the upper $b$ digits to have sum at most $p-2$, and the preceding counting argument applies to them.
+
+For a prescribed positive gap $j$ and prescribed next digit $a_i$ the probability of $j-1$ zeros followed by $a_i$ is $p^{-j}$. Hence summing over positive gaps congruent to $g_i$ gives
+$$\sum_{l\ge0}p^{-g_i-lp}=\frac{p^{-g_i}}{1-p^{-p}}$$
+The finite counts use the same sum of products restricted by the condition that all gaps together have length less than $b$. They increase to the full product as $b$ runs to infinity in the specified class. The test at every fixed string and set of gap residues is constant along this limit, by Lemma~\ref{p:leading}. This proves the formula. The string of $p-1$ digits $1$ with the positions of Theorem~\ref{p:infinite} contributes a positive term.
+
+At $3$ the displayed intervals give directly $\sum_{i\ge0}3^{-1-3i}=9/26$. At $5$ the first $2$ digits have to be $1,1$ by the second and third moment tests, and the second position equals $-2$ modulo $5$. The third position must equal $-3$ by the condition on $M_2(125+l)$ above, which depends only on the position residues. More explicitly, writing $m=p^{d-1}+l$ as before gives $M_2(m)=(d-1)^2+1+2M_1(l)$, hence $M_1(l)=-2$ modulo $5$. Finally the fourth moment gives $M_2(l)=0$ by the same polynomial evaluations. If the third digit is $2,3$ or $4$ this is automatic since $(-2)^2+1=0$ modulo $5$. For a third digit $1$ the fourth position must be $-1$ modulo $5$, since after removing that $1$ the next first moment must vanish. With $w_j=5^{-j}/(1-5^{-5})$ the result is therefore
+$$\frac14 w_1^2(3+4w_3)=\frac{14453125}{476379541}$$
+as asserted. The program \texttt{blocks.py} checks both rational values by enumerating the strings and gap residues.
+\end{proof}
+
+The proportion is taken on successive intervals of a specified leading position. There is no positive contribution from the other positions. In particular at $3$ the failure to detect short words at a single digit is frequent along these intervals, even though a second digit can already improve the conclusion at the first few ranks.
+
+How much does the limiting proportion miss at a finite rank? For $p\ge5$ write $L_p$ for the limit in Theorem~\ref{p:proportion}. The only difficulty in counting a whole interval is the possible carry from $N-1$ to $N$.
+
+For a kept string of length $s$ with its gaps, let $c$ be the representative of $d_s$ in $\{0,\ldots,p-1\}$. Put
+$$e=\frac{1+c+g_2+\ldots+g_s}{p},\qquad \delta={\bf1}_{a_s=p-1}$$
+Since $d_1=-1$ modulo $p$, the number $e$ is an integer with $1\le e\le s$. In particular $pe-1$ is the smallest leading position compatible with these residues.
+
+{\samepage
+\begin{theorem}\label{p:exactcounts}
+For every prime $p\ge5$ we have
+$$\sum_{j\ge1}E_p(pj-1)X^{j-1}=\sum_{\text{kept strings and gaps}}\frac{X^{e-1}}{(1-X)^{s-1}}\left(\frac{p^c}{1-p^pX}-\frac{\delta}{1-X}\right)$$
+In particular there is a polynomial $Q_p\in\mathbb Q[x]$ of degree $p-2$ with leading coefficient $1/(p-2)!$ such that
+$$E_p(pj-1)=(p-1)p^{pj-1}L_p-Q_p(j)$$
+for every $j\ge1$.
+\end{theorem}
+\par}
+
+\begin{proof}
+Put $b=pj-1$. Neither endpoint $p^b,p^{b+1}$ can be exceptional by the digit sum test. We can therefore count with $p^b\le N-1<p^{b+1}$ exactly. For every exceptional $N$ we have
+$$s_p(N-1)=s_p(N)-1+(p-1)v_p(N)\ge p-1$$
+Thus the stopping rule always applies. Even if the last digit is in position zero, the test remains valid. Indeed for a units digit $a$ and $0\le k\le a$ we have $M_k(a)=P_k(0)$ by expansion in falling factorials. These are all the orders still required. By Lemma~\ref{p:leading} and Theorem~\ref{p:short} it remains to impose $s_p(N)\ge p$ on the kept strings.
+
+Suppose the last digit examined has actual position $D$. Write $N-1=H+t$, where $H$ is the part through this digit and $0\le t<p^D$. By the stopping rule
+$$p-1\le s_p(H)\le2p-3$$
+For $t<p^D-1$ we have $s_p(N)=s_p(H)+s_p(t+1)\ge p$. At $t=p^D-1$ the new sum is $s_p(H)+1$ if $a_s<p-1$. If $a_s=p-1$ a carry costs at least $p-1$, leaving at most $p-1$. This gives exactly $p^D-\delta$ choices, including the case $D=0$.
+
+Now $D=c+pm$ and the actual gaps are $g_i+pm_i$, with $m,m_i\ge0$ independent. Thus $j=e+m+\sum_{i=2}^s m_i$. Summing $p^{c+pm}-\delta$ with these multiplicities gives the stated series.
+
+Each summand is a proper rational function since $e\le s$. The simple pole at $p^{-p}$ gives the exponential term, with its coefficient fixed by Theorem~\ref{p:proportion}. At $1$ the pole has order at most $p-1$. To attain this order we need $s=p-1$ and $\delta=1$. The first $p-2$ digits must all be $1$ and the last must be $p-1$. Only the first moment remains at the last digit, so its value is independent of that digit. By the triangular calculation in Theorem~\ref{p:infinite} exactly one choice of the position residues works. The term of highest order is therefore
+$$-\frac1{(1-X)^{p-1}}$$
+Its coefficient at $X^{j-1}$ is $-\binom{j+p-3}{p-2}$. The lower poles at $1$ give polynomials of smaller degree, proving the assertion.
+\end{proof}
+
+We give the first ranks explicitly. In the notation of Theorem~\ref{p:infinite} the lists of residues are
+$$\begin{array}{|c|l|}\hline
+p&c_1,\ldots,c_{p-1}\\ \hline
+5&4,3,2,4\\
+7&6,5,4,2,5,2\\
+11&10,9,8,0,2,2,1,3,0,4\\ \hline
+\end{array}$$
+These follow successively by setting $M_k(N-1)=0$ in the formula of that theorem. At $5$ the first exception has a digit $2$ before the last position. What happens at $7$ and $11$?
+
+{\samepage
+\begin{corollary}\label{p:firstranks}
+At $p=7,11$ the first exceptional rank belongs to the family of Theorem~\ref{p:infinite}. At $7$ it is
+$$N=7^{13}+7^{12}+7^{11}+7^9+7^5+7^2+1=112747994815$$
+At $11$ it is $N=1+\sum_{d\in D}11^d$, where
+$$D=\{54,53,52,44,35,24,23,14,11,4\}$$
+The first nonzero counts are $E_7(13)=101134$ and $E_{11}(54)=146409$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Compare a kept string with the string of $p-1$ digits $1$. After any common prefix the required moments of the remaining digits are fixed by Lemma~\ref{p:leading}, since the binomial coefficients multiplying them are units. In particular the first moment determines the next position $d$ modulo $p$, as it is $d+1$ for every digit.
+
+Suppose the first change occurs at place $i$ with at least $2$ orders left. Then $d=c_i$. A digit at least $2$ gives the full second moment $P_2(c_i)$, whereas the string of ones gives $P_2(c_i-1)+2(c_{i+1}+1)$. Equality requires
+$$2(c_i-c_{i+1})=1\ (p)$$
+At $11$ this never happens. At $7$ it happens only at $i=4$, with $c_4=2$ and $c_5=5$. Here the required third moment is
+$$P_3(1)+3(P_2(4)+2(2+1))=6\ (7)$$
+A digit at least $3$ gives $P_3(2)=2\ (7)$. A digit $2$ gives $P_3(1)+3P_2(1)+3M_1(l)$, so $M_1(l)=6\ (7)$ for the remaining part $l$. Thus its leading position is $5$ modulo $7$. This uses the last available order.
+
+Consequently, writing $a$ for any digit from $1$ to $p-1$, the complete list is
+$$\begin{array}{|c|l|l|}\hline
+p&\text{Digits of }N-1\text{ through the stopping point}&\text{Least positions}\\ \hline
+7&1,1,1,1,1,a&13,12,11,9,5,2\\
+7&1,1,1,2,a&13,12,11,9,5\\
+11&1,1,1,1,1,1,1,1,1,a&54,53,52,44,35,24,23,14,11,4\\ \hline
+\end{array}$$
+The positions are obtained from right to left by taking the smallest possible representative at each step. They are all positive, so we may take $a=1$ and append only zeros. At $7$ the first row gives the smaller rank. Summing the tail counts of Theorem~\ref{p:exactcounts} gives $6(7^2+7^5)-2$ and $10\cdot11^4-1$, respectively.
+\end{proof}
+
+With $w_g=p^{-g}/(1-p^{-p})$, the free choice of the last digit cancels the factor $1/(p-1)$ in Theorem~\ref{p:proportion}. At $7$ we obtain
+$$L_7=w_1^2w_2w_4(1+w_3)=\frac{65903863802648548941943}{378816392338567509841518971232}$$
+which is about $1.74\cdot10^{-7}$. At $11$ the $9$ gaps add up to $50$, giving
+$$L_{11}=\frac{11^{-50}}{(1-11^{-11})^9}\simeq8.52\cdot10^{-53}$$
+The program \texttt{ranks.py} computes the strings, first ranks and proportions from the successive moment conditions.
+
+\section{The first obstructing precision}
+
+The first residue test has infinitely many exceptions, but they need not be handled one rank at a time. To find the exact precision at which the shift breaks down we use the dependence of the tree counts on the number of letters. We first allow $p=2$ as well. Write
+$$F_k(t)=\lim_{j\to\infty} f_{kp^j}(t),\qquad C_k^*=F_k(2)=\lim_{j\to\infty}\binom{2kp^j}{kp^j}\qquad(k\ge1)$$
+for integers $t\ge0$. Lemma~\ref{p:ghost} gives both limits by taking a free product of $t$ involutions. In such a product a nonempty reduced word is conjugate either to a letter or to a cyclically reduced word of length at least $2$, whose powers are reduced. In particular even words of finite order represent the identity. Thus at the even indices used here ordinary returns and $p$-returns coincide for every prime. For $t=2$ the walk is on a line. The convergence of central binomial coefficients is also related to the approximation results of Aidagulov and Alekseyev \cite{AA}.
+
+{\samepage
+\begin{lemma}\label{p:affinetree}
+For each $k\ge1$, $F_k(t)$ is affine in $t$ on each residue class modulo $p$. At odd $p$, for representatives $0\le u<p$ define
+$$C_k(u)=C_k^*[u-1]^k,\qquad J_k(u)=\frac{F_k(u)-(u/2)C_k(u)}{1-u/2}\quad(u\ne2),\qquad J_k(2)=[4]^k$$
+where brackets denote Teichm\"uller lifts of residues. Then $J_k(0)=0$, $J_k(1)=2$ and
+$$F_k(t)=(1-t/2)J_k(u)+(t/2)C_k(u)\qquad(t=u\ (p))$$
+At $p=2$ one has $F_k(t)=2-t$ for odd $t$ and $F_k(t)=(t/2)C_k^*$ for even $t$.
+\end{lemma}
+\par}
+
+\begin{proof}
+We need an identity in the polynomial ring, before specializing $t$. Put $c_n=\binom{2n}n$, $y=(t-1)/t^2$ and let $S_n(y)$ be the truncation of $\sqrt{1-4y}$ through degree $n$. The formula for $G_t$ gives
+$$f_n(t)=t^{2n}(1-t/2+(t/2)S_n(y)),\qquad (1-4y)S_n'(y)+2S_n(y)=2c_n y^n$$
+The last identity follows by truncating the differential equation of the square root and using $[y^n]\sqrt{1-4y}=-c_n/(2n-1)$ for $n\ge1$. Differentiating the first identity and clearing denominators yields
+$$t(2-t)f_n'(t)=2n(2-t)f_n(t)+t\big(c_n(t-1)^n-f_n(t)\big)$$
+Also $y'(2)=0$, so $f_n'(2)=n c_n+(c_n-4^n)/2$.
+
+At an integer center $a$ expand $f_{kp^j}(a+X)$ in $X$. All coefficients are in $\mathbf Z_p$. By compactness and diagonal selection take a subsequence converging coefficient by coefficient to $F\in\mathbf Z_p[[X]]$. For $X\in p\mathbf Z_p$ this gives convergence of the values since the tails are uniformly small. Thus at each integer $t\ge0$ in this disc the values of $F$ are the prescribed limits. The powers $(a-1+X)^{kp^j}$ converge coefficientwise to $[a-1]^k$, since for each fixed $i>0$ the binomial coefficient at $i$ has valuation at least $j-v_p(i)$. Passing to the limit in the polynomial identity, with $t=a+X$, and canceling $t$ in the power series ring gives
+$$(2-t)F'=C_k^*[a-1]^k-F$$
+A second differentiation gives $(2-t)F''=0$, hence $F$ is affine in characteristic zero. This argument needs no passage from pointwise convergence to convergence of derivatives.
+
+On a disc with representative $u\ne2$ at odd $p$, solve this affine equation at $t=u$ to obtain the asserted expression. For $u=0,1$ use $f_n(0)=0$ and $f_n(1)=1$. On the disc centered at $2$ use the derivative computed above. Its limit is $(C_k^*-[4]^k)/2$ for odd $p$ and $C_k^*/2$ at $2$. This proves all formulas, including the odd disc at $2$ by taking $a=1$.
+\end{proof}
+
+Let $L\subset S_N$ and write $w_t$ for the proportion of elements with $t$ fixed letters. For odd $p$ define the rational numbers
+$$\widehat B_u=\sum_{t=u\ (p)}(t/2)w_t,\qquad \widehat A_u=\sum_{t=u\ (p)}(1-t/2)w_t,\qquad 0\le u<p$$
+and put
+$$\beta=\min\left(\{v_p(\widehat B_u):u\ne1\}\cup\{v_p(\widehat A_u):u\notin\{0,1,2\}\}\right)$$
+The hats distinguish these averages in characteristic zero from the coefficients obtained by the extraction in Section~\ref{p:windows}. The weights $w_t$ need not be integral at $p$. Write $Y_k=\sum_t w_tF_k(t)$ for the free limits at even indices. These are integral since the free return averages count orbits. Set $b$ equal to the exponent in the largest $p$-power order of an element of $L$ if relabeling by $L$ preserves $p$-returns, and take $b=v_p(\#L)$ otherwise.
+
+{\samepage
+\begin{theorem}[First obstructing precision]\label{p:precision}
+Let $p$ be odd, $h=(p-1)/2$ and $T=p(h+1)+h-1$.
+\begin{enumerate}
+\item If all positive fixed point counts in $L$ are $1$ modulo $p$, then $\beta=\infty$ and $Y_k$ is constant for $k\ge1$.
+\item Otherwise $0\le\beta<\infty$. For an integer $s\ge1$, there exists a unit $\xi\in\mathbf Z_p^\times$ with
+$$Y_{k+h}=\xi Y_k\ (p^s)\qquad(1\le k\le T-h)$$
+if and only if $s\le\beta$. In this case $\xi=1$ works for all $k\ge1$.
+\item In the second case, if the actual return averages are integral at $p$ and an invertible affine change admits a finite-order realization on $\mathbf Z_p$, then
+$$g_p\le (p^2+2p-3)p^{b+\beta}$$
+In particular the bound applies to $L=S_N$ for every $N\ge2$.
+\end{enumerate}
+\end{theorem}
+\par}
+
+\begin{proof}
+If all positive counts are $1$ modulo $p$, Lemma~\ref{p:affinetree} gives the first assertion. Otherwise at least one of the $\widehat B_u$ with $u\ne1$ is a positive rational number, so $\beta$ is finite.
+
+By the same lemma,
+$$Y_k=2\widehat A_1+[4]^k\widehat A_2 +p^\beta V_k,\qquad V_k=\sum_{u\ne1} B'_u C_k(u)+\sum_{u\notin\{0,1,2\}} A'_u J_k(u)$$
+where $B'_u=p^{-\beta}\widehat B_u$ and $A'_u=p^{-\beta}\widehat A_u$ on the respective index sets, and we take them to be zero elsewhere. All these primed coefficients are integral at $p$, and some coefficient is a unit. The first $2$ terms have period dividing $h$ on the positive indices since $4$ is a square. Thus for $n>h$,
+$$Y_n-Y_{n-h}=p^\beta(V_n-V_{n-h})$$
+even if the individual periodic terms have denominators.
+
+We show that the differences $V_n-V_{n-h}$ cannot satisfy a shift with any nonzero multiplier modulo $p$ through index $T$. Indeed, modulo $p$, $F_k(u)=f_k(u)$ and $C_k^*=c_k$ by Lemma~\ref{p:ghost} for a single free walk on the indicated alphabet. Consequently the series of $V_k$ modulo $p$, up to its constant term, is exactly the series $H$ of Section~\ref{p:windows} with $A'_u,B'_u$ in place of $A_u,B_u$. To see this, the $C_k(u)$ give the reciprocal square root, and solving the extraction identity at $q=1$ gives the remaining factor for $J_k(u)$ whenever $u\notin\{0,1,2\}$. For $n>h$ the choice of constant term does not affect the differences. By Lemma~\ref{p:blocks} the last $h$ differences through $T$ vanish modulo $p$. A shift by $h$ with nonzero multiplier for $h<n\le T-h$ would force all the differences through $T$ with $n>h$ to vanish. Lemma~\ref{p:triangular} would then give $B'_u=0$ and $u(u-2)A'_u=0$ modulo $p$ for $u\ne1$, contrary to the unit coefficient.
+
+If $\beta<0$, integrality of $Y_k$ forces all these differences of $V$ to vanish modulo $p$, which is impossible. Thus $\beta\ge0$. For $s\le\beta$ the displayed difference identity gives the ordinary period at every positive index. For $s>\beta$, a shift as in the statement would induce the forbidden shift on the differences of $V$ by subtraction and division by $p^\beta$. This proves part $2$.
+
+Put $j=b+\beta$. If $g_p>2Tp^j$, the actual $p$-returns of lengths $2kp^j$, $1\le k\le T$, coincide with the free returns. Apply Lemma~\ref{p:labels} or Lemma~\ref{p:ghost} both to the actual averages and to the free ones. This gives $\tau_{2k}=Y_k$ modulo $p^{\beta+1}$ on this range. Also the length $p^j$ is odd, so $\tau_1=0$ modulo $p$. Theorem~\ref{p:finiteghost} and Proposition~\ref{p:origin} now give a unit shift, including when all positive limits vanish. This contradicts part $2$. The first residue case of the criterion agrees with Theorem~\ref{p:short} for $S_N$ by taking $s=1$ and applying Lemma~\ref{p:labels} to the free walk. Finally $S_N$ has a permutation with exactly $2$ fixed letters for $N=2$ and $N\ge4$. For $N=3$ the identity has $3$ fixed letters, which is never $1$ modulo an odd prime.
+\end{proof}
+
+Theorem~\ref{p:precision} determines the least obstructing precision, not necessarily the shortest obstructing word. For $S_N$ the weights are $\binom Nt D_{N-t}/N!$ with the derangement numbers used above. At $p=3$ the values of $\beta$ at $N=13,\ldots,18$ are $1,1,3,1,1,1$. In particular the agreement at $N=15$ through precision $3$ holds at every positive even index. At $p=5$ the rank $801$ has $\beta=1$. The program \texttt{precision.py} checks these values and the shift criterion by independent finite calculations.
+
+At the prime $2$ a single involution already has $2$-power order. We therefore let $g_2^{\rm ev}$ be the least positive \emph{even} length of a freely reduced $2$-return, with value infinity if there is none.
+
+{\samepage
+\begin{corollary}\label{p:dyadic}
+Put $W=\sum_{t\ {\rm even}}t w_t$. If $W\ne0$, then $\kappa=v_2(W)\ge0$ and $v_2(Y_3-Y_1)=\kappa$. If in addition the return averages are integral at $2$ and an invertible affine change admits a realization of finite order on the $2$-adic integers, then
+$$g_2^{\rm ev}\le6\cdot2^{b+\kappa}$$
+For $W=0$ the sequence $Y_k$ is constant on positive indices.
+\end{corollary}
+\par}
+
+\begin{proof}
+Lemma~\ref{p:affinetree} gives a constant plus $(W/2)C_k^*$. Legendre's formula gives $v_2(C_k^*)=s_2(k)$, since this valuation holds at every finite stage. Thus $C_3^*-C_1^*$ has valuation $1$, and integrality of the $Y_k$ proves the first claims. For any affine realization the residue line in Proposition~\ref{p:origin} has $2$ points, one of them rational over $\mathbb F_2$. If both points are used, the Frobenius map fixes the rational point, hence also the other point. If only one point is used, it is fixed as well. Hence all positive $\tau_n$ are equal. If the bound failed, the same comparison as above at $j=b+\kappa$ would give $\tau_2=Y_1$ and $\tau_6=Y_3$ modulo $2^{\kappa+1}$, a contradiction.
+\end{proof}
+
+\section{Short returns and finite prefixes}
+
+The exceptions describe the limitations of a shift test. For short returns we give an obstruction using symmetries of the walks, then an exact criterion in terms of finite prefixes. In the latter, neither the change of variable nor a realization is part of the input.
+
+{\samepage
+\begin{proposition}[Fixed letters]\label{p:fixed22}
+Let $p$ be odd and let a finite $p$-group act on a finite list of alphabets with weights in $\mathbf Z_p$, preserving the weights and carrying returning words bijectively to returning words by permutations of letters. For each fixed alphabet suppose that the letters fixed by the group generate freely as involutions, with $t$ such letters. For $a\in\mathbb F_p-\{0,1\}$ let $w_a$ be the total weight of fixed alphabets with $t=a$ modulo $p$. If some $w_a$ is nonzero modulo $p$, the averaged return counts have no realization of finite order on any compact set, even after an invertible affine change.
+\end{proposition}
+\par}
+
+\begin{proof}
+Reduce the sum over pairs consisting of an alphabet and a returning word modulo $p$. Only fixed pairs contribute. On taking even indices, Section~\ref{p:windows} gives the rational part of the resulting series plus
+$$\sum_{a\ne0,1}\frac{w_a a}{2(1-a^2z)}\sqrt{1-4(a-1)z}$$
+The distinct linear radicands have independent square classes in $\mathbb F_p(z)$ by valuations at their zeros. Thus independent changes of sign show that the sum cannot be rational. An affine change can be pulled back. Lemma~\ref{p:integral} would imply eventual periodicity modulo $p$ even on the even indices, a contradiction.
+\end{proof}
+
+For example take $t\ge2$ free involutions with $t\ne0,1$ modulo $p$ and adjoin $p$ copies of any nontrivial group generated by finitely many nonidentity involutions, by direct product. Take the union of the alphabets and rotate the copies. The reduced commutator word of length $4$ between factors is a return, but there is no compact realization. One can also average over a permutation group of order prime to $p$ on the first $t$ letters, acting trivially on the copies. For $2\le t<p$ the identity alone keeps all $t$, so its contribution survives. This illustrates the method for subgroup averages. It gives no general reduction of an $S_N$-average when $p\mid N!$.
+
+A different test reaches full permutation averages, including primes dividing $N!$. Call a word balanced if it has even length and each label occurs equally often in odd and even positions. This is a return condition in the group generated by the involutions $(e_i,-1)$ in $\mathbb Z^N\rtimes\{1,-1\}$ with the sign action. The group is infinite for $N\ge2$, and for $N\ge3$ there are reduced relations of length $6$, for example $abcabc$. Put
+$$A_t(n)=\sum_{i_1+\ldots+i_t=n}\binom{n}{i_1,\ldots,i_t}^2,\qquad A_0(n)={\bf1}_{n=0}$$
+Thus $A_t(n)$ counts balanced returns of length $2n$ on $t$ letters.
+
+For $t\ge3$ the Cayley graph is the diamond lattice of dimension $t-1$ \cite{Gu}. Indeed its vertices lie on the $2$ integer layers $\sum_i x_i=0,1$. From a point $x$ on the first layer the neighbors are $x+e_i$ on the second. The steps $e_i-e_j$ generate the entire first layer. Thus $A_3(n)$ counts returns on the honeycomb lattice, with $abcabc$ going around a hexagon, and $A_4(n)$ gives the Domb numbers on the diamond lattice in dimension $3$.
+
+There is an arithmetic feature shared by all these walks. For $t\ge2$ we have
+$$A_t(n)=[x^0]B(x)^n,\qquad B(x)=(x_1+\ldots+x_t)(x_1^{-1}+\ldots+x_t^{-1})$$
+We can set $x_t=1$ since the original exponent sums are zero. The Newton polytope in the remaining $t-1$ variables lies in $[-1,1]^{t-1}$ and contains $\pm e_i$ for every $i$. Thus its only interior lattice point is $0$. The Dwork congruences of Samol and van Straten \cite{SvS} and Mellit and Vlasenko \cite{MV} give
+$$A_t(n+mp^r)A_t([n/p])=A_t(n)A_t([n/p]+mp^{r-1})\ (p^r)$$
+for $n,m\ge0$ and $r\ge1$. With $r=1$ and $0\le n<p$ the second factor on the left is $1$. Iterating this identity gives
+$$A_t(n)=\prod_i A_t(n_i)\ (p),\qquad n=\sum_i n_i p^i$$
+for the base $p$ digits $n_i$. The separation of distant digits at higher precision is useful even when some of the factors vanish modulo $p$.
+
+{\samepage
+\begin{theorem}[Separation of balanced walks]\label{p:balanced22}
+Let $N\ge2$ and $M_n=\sum_{t=0}^N w_t A_t(n)$ with rational weights, $w_2\ne0$ and $M_n\in\mathbf Z_p$. The sequence is not eventually periodic modulo $p^s$ for
+$$s=\max\left(1,1+{\bf1}_{p=2}+v_p(w_2)+2\sum_{i=1}^N v_p(i!)\right)$$
+For the full $S_N$-average take $w_t=\binom Nt D_{N-t}/N!$, with $D_i$ the derangement numbers. The conclusion holds at every prime and every rank, taking $s=1$ at the exceptional rank $N=3$ with $w_2=0$. Consequently even an integral moment sequence whose even terms agree eventually with this average modulo the indicated single power has no compact realization of finite order.
+\end{theorem}
+\par}
+
+\begin{proof}
+The permutation average is integral by counting orbits of balanced words. The square matrix $U=(A_t(r))_{0\le r,t\le N}$ has determinant $\prod_{r=1}^N(r!)^2$. Indeed expand in $\binom tj$ by choosing the occupied letters. The coefficient at $j=r$ is $(r!)^2$, giving the assertion by triangularity.
+
+For each fixed precision $b\ge1$, each fixed $r,t\ge0$, all $k\ge1$ and all sufficiently large $j$ we have
+$$A_t(r+kp^j)=A_t(r)A_t(kp^j)\ (p^b)$$
+For $t\ge2$ we give the constant term argument, which avoids division by a return count. By the binomial theorem $B(x)^{kp^j}$ is congruent modulo $p^b$ to $B(x^{p^{j-b+1}})^{kp^{b-1}}$ for $j\ge b-1$, lifting the congruence for the Frobenius map one step at a time. Only the constant terms interact once $p^{j-b+1}>r$. The cases $t=0,1$ are immediate.
+
+If $T$ were an eventual period modulo $p^s$, compare $r+p^j$ and $r+kp^j$ for $k=1$ modulo $T$. Choose $b$ large enough to absorb the denominators of all weights. The resulting congruences say that $U$ times the column $w_t(A_t(p^j)-A_t(kp^j))$ is zero modulo $p^s$. Multiply by the adjugate and take coordinate $2$. Here $A_2(n)=\binom{2n}n$. The first value has valuation zero for odd primes and one at $2$. We can arrange for the second to have larger valuation. Write $T=p^a T'$ with $T'$ prime to $p$. Choose $k=1$ modulo $p^a$ and modulo $T'$, prescribing a block of at least $2$ digits $p-1$ above the first $a$ digits by the Chinese remainder theorem. Doubling gives at least $2$ carries, unchanged by the terminal zeros of $kp^j$. This contradicts the definition of $s$.
+
+At $N=3$ the even average is $(A_3(n)+3)/6$ for $n>0$. At $2$ the odd multinomial coefficients have square one modulo $4$ and the even ones contribute zero. Distributing the binary digits without carries gives $A_3(n)=3^{s_2(n)}$ modulo $4$. The digit parity is not eventually periodic. Indeed for a proposed period $T$ take $2^j$ and $2^j+2^B(2^l-1)T$ with $B>j$ and $l$ odd, $2^l>T$. The added block has digit sum $l$ by complementation. At $3$ one has $A_3(3^j)=3$ modulo $9$ since the mixed multinomial coefficients are multiples of $3$. For $n>0$ rotation of the labels on pairs of words with matching multiplicities gives $A_3(n)=0$ modulo $3$. For fixed large $j$ and sufficiently large $B$, the separated product above applied with low index $3^j$ gives $A_3(3^j+T3^B)=0$ modulo $9$. In both cases this contradicts periodicity of the average modulo the prime.
+
+Finally at $p>3$ Lucas' digit rule gives $F(z)=P(z)F(z)^p$ for $F=\sum A_3(n)z^n$ over $\mathbb F_p$ and its truncation $P$ below degree $p$. This follows also by factoring the multinomial expansion into digit positions. Rationality would force $P$ to be a $(p-1)$-st power, hence $(1-3z)^{p-1}$ by its degree and linear coefficient. Its quadratic coefficient would be $9$ instead of $15$. This proves nonperiodicity. Lemma~\ref{p:integral} finishes the proof.
+\end{proof}
+
+The even average itself has a D-finite series. Indeed $\sum_n A_t(n)z^n/(n!)^2$ is the $t$-th power of $\sum_n z^n/(n!)^2$, which satisfies $(z\,d/dz)^2 F=zF$. Products are D-finite by the product rule, and multiplying coefficients by $(n!)^2$ preserves polynomial recurrences after clearing denominators. Thus the unperturbed obstruction also follows by Section~\ref{p:adelic} and the infinite support argument. The congruence result above needs no differential equation for the perturbation. The program \texttt{prefix.py} computes small full permutation averages both by enumerating words and by counting balanced partitions.
+
+For an arbitrary sequence $m_i\in\mathcal O$ with infinite Hankel rank write $L(x^i)=m_i$. Put
+$$B_n(a,b)=L\left(\prod_{j=0}^{n-1}(x-a-jb)\right),\qquad d_h(n)=p^{h[\log_p(\max(1,n))]}$$
+For integers $h,r\ge0$ and $k\ge1$ consider the following finite conditions with variables in $C$:
+$$|a|\le1,\qquad p^{-1}\le|b|\le1,\qquad |B_n(a,b)|\le p^r d_h(n)|b|^n |n!|\quad(0\le n\le k)$$
+For dilation impose $a=0$. Allow a different pair for each $k$.
+
+{\samepage
+\begin{theorem}[Uniform bounds on finite prefixes]\label{p:prefix22}
+An invertible affine change, respectively a nonzero dilation, admits an order at most $h$ realization on $\mathbf Z_p$ if and only if there is an $r$ for which the corresponding finite conditions are soluble at every $k$. In that case a single pair works at all levels with the same $r$. For $h=0$, $p^r$ bounds the norm for that pair. All normalized lines $a+b\mathbb Q_p$ arising from full solutions coincide.\par\nobreak
+For rational moments every fixed test is decidable. For dilation one need only test $z=1$ and the roots with $1\le|z|\le p$ of the nonzero polynomials
+$$P_n(z)=L\left(\prod_{j=0}^{n-1}(zx-j)\right),\qquad 1\le n\le k$$
+in the inequalities $|P_n(z)|\le p^r d_h(n)|n!|$, including also $P_0=m_0$. If all odd moments vanish, affine changes and dilations give the same existence test, allowing a change in $r$.
+\end{theorem}
+\par}
+
+\begin{proof}
+By Lemma~\ref{p:integral} the pullback to the original coordinate may be restricted to the intersection of an affine copy of $\mathbf Z_p$ with the unit ball. The ball calculation in Section~\ref{p:adelic} gives our normalization. For any fixed pair divide by $b^n n!$ and apply Lemma~\ref{p:mahlerorder} to $(x-a)/b$. The growth factors $d_h(n)$ and $(n+1)^h$ are comparable. At order zero the finite Newton expansion gives exactly the indicated bound. For $a=0$ use $z=1/b$. At a feasible $z$ choose a closest root of all the listed polynomials if its distance is less than $|z|$. Replacing $z$ by that root preserves its absolute value and increases no distance to any root. Otherwise replacing $z$ by $1$ increases none of the distances either. Factor the polynomials to obtain the finite list assertion. For rational moments the affine test is a finite system of polynomial valuation inequalities over $\mathbb Q$. Robinson's quantifier elimination for algebraically closed valued fields~\cite{Robinson} reduces it to comparisons of rational valuations in characteristic pair $(0,p)$. For an effective algorithm see Kuhlmann, Lombardi and Perdry~\cite{KLP}.
+
+We give the compactness argument for the varying pairs. We use the following observation over any complete non-Archimedean extension of $\mathbb Q_p$. If the functional is realized at order at most $h$ on $2$ compact sets, their intersection must contain at least $2$ points. Indeed the cutoffs of Lemma~\ref{p:cutoff} on the union show it vanishes off the intersection. The proof there applies over this field too. For an elementary density argument partition into finitely many balls of a fixed radius, with centers $u_i$ in the set. Choose $i$ maximizing $\prod_{j\ne i}|u_i-u_j|$. The Lagrange polynomial at $i$ differs from its ball indicator uniformly by less than one. On another ball the factor for that ball gives the ratio of the radius to the distance, times at most the ratio of the $2$ products. Taking $p$-power iterates gives the indicator in the uniform closure. Remove that ball, apply induction and multiply by the complementary indicator. This proves the density used in the cutoff proof. If the intersection is empty a finite disjoint refinement gives vanishing everywhere. For a singleton $u$, the functional kills $(x-u)^{h+1}g$ for every polynomial $g$ by cutting down to radius $\delta$ about $u$ and applying the local bound $O(\delta^{h+1}\delta^{-h})$. This would bound the Hankel rank by $h+1$, a contradiction. In particular any $2$ affine lines supporting the functional agree, since $2$ points determine a $\mathbb Q_p$-line. With zero odd moments reflection gives the same line, which must then contain zero. Enlarge its compact part to the intersection of the line with the unit ball and apply the normalization for dilation.
+
+Choose witnesses $(a_k,b_k)$ for successive prefixes and pass to a subsequence along which the real numbers $|b_k|$ converge. The compact sets $E_k=a_k+b_k\mathbf Z_p$ are Cauchy for the Hausdorff metric. Otherwise take pairs of indices tending to infinity with distances bounded below by a fixed positive constant. Along a further subsequence all absolute values of rational polynomials in the $4$ parameters converge, by countability and boundedness. Their limits give a multiplicative seminorm. Factor by its kernel, take the fraction field and complete. This gives a complete valued field extending $\mathbb Q_p$, with $2$ limiting pairs $(a,b),(a',b')$. The same argument for coefficients in $\mathbb Q_p$ follows by approximation, uniformly on the integral parameters. For rational moments this suffices. For arbitrary $m_i$ use instead the countable field generated over $\mathbb Q$ by all $m_i$, with its given absolute value. Nonzero Hankel minors remain nonzero.
+
+Both limiting pairs satisfy the full inequalities. The Newton expansion in Lemma~\ref{p:mahlerorder} gives realizations over this field, since its estimates use only divided differences and translations. The compact sets therefore meet in $2$ distinct points. It follows that $b'/b\in\mathbb Q_p^\times$ and $|b|=|b'|$, so they are the same ball on the line. In particular $b'=ub$ and $a'=a+vb$ with $u\in\mathbf Z_p^\times$ and $v\in\mathbf Z_p$. The corresponding differences for the original pairs tend to zero in norm, by the construction of the seminorm. Using these same $u,v$ to identify their coordinate balls contradicts the lower bound on their distances.
+
+A Cauchy sequence of compact sets in the complete field $C$ has totally bounded union. Both $a_k$ and $a_k+b_k$ lie in that union, so some subsequence of the pairs converges in $C^2$. The lower bound on $|b_k|$ excludes collapse. All inequalities are closed, giving the required simultaneous pair.
+\end{proof}
+
+For the infinite diagonal group in Corollary~\ref{p:easyinf} the real Gram argument there proves infinite Hankel rank. Thus for dilation let $r_k$ be the least integer $r\ge0$ permitted by the finite root list at $h=0$. The sequence increases weakly and the precise criterion for a bounded law is $\sup_k r_k<\infty$. When odd moments vanish the same criterion detects existence under affine changes, for instance if sending every generator to $-1$ gives a group character. Each $r_k$ uses only ordinary returns through length $k$. A failed bound at finite $k$ excludes that norm bound for the normalized problem. The criterion has no claimed stopping rule for boundedness of the entire sequence.
+
+For a quantitative obstruction put $H_l=(m_{i+j})_{0\le i,j\le l}$. Write $R_l$ for the rank of its reduction over the residue field.
+
+{\samepage
+\begin{corollary}[Norm growth from return ranks]\label{p:ranks22}
+If the prefix through $2l$ satisfies the affine test at $(h,r)$, then
+$$v_p((R_l-1)!)\le r+h[\log_p(\max(1,2l))]\qquad(R_l\ge1)$$
+In particular unbounded $R_l$ excludes bounded laws. In the direct product example with $t=2$ and the full alphabet one has $R_l=l+1$ at every odd $p$ used in that construction, so every such bound grows at least as $v_p(l!)-h[\log_p(\max(1,2l))]$.
+\end{corollary}
+\par}
+
+\begin{proof}
+Write $A=p^r d_h(2l)$. For any polynomial $P$ of degree at most $2l$, finite Newton expansion in $(x-a)/b$ gives
+$$|L(P)|\le A\sup_{x\in a+b\mathbf Z_p}|P(x)|$$
+Indeed the Newton coefficients are integral combinations of values on the ball. If $d=R_l-1$ violated the inequality, multiply the monic polynomial $\prod_{j=0}^{d-1}(x-a-jb)$ by each $x^i$ through degree $2l-d$. On the ball the norms of the products are at most $|d!|$. Their moments therefore vanish after reduction. The resulting monic recurrence bounds the reduced rank by $d$, a contradiction.
+
+For the example reduction gives the moments of the sum $x=z+z^{-1}$ under constant term in $z$. The monic basis $1,z^i+z^{-i}$ for $1\le i\le l$ in the variable $x$ has diagonal Gram entries $1,2,\ldots,2$, all units. Thus already an ordinary return of length $4$ can coexist with a linear lower bound on the required logarithmic norm. The test applies to other alphabets as well, independently of their growth or of a differential equation.
+\end{proof}
+
+The program \texttt{prefix.py} compares the finite tests with direct modular computations for finite spectra, short returns and permutation averages.
+
+\section{Choosing the relations}
+
+To construct a bounded law as in \cite{GL}, we impose the required congruences by choosing relations in order of increasing length. A new relation can leave all shorter moments unchanged. Its cyclic rotations cost exactly the precision supplied by rotations of old returns.
+
+The moment $m_n$ counts the exact equality patterns of returns of length $n$ on at most $N$ letters. In the partition formula, identifying letters preserves triviality and triangular inversion separates the exact patterns. Here it is the ordinary return that matters, whereas Lemma~\ref{p:labels} also counts orbits of $p$-returns. In using the countable-rank correspondence of Raum and Weber \cite{RW23}, we must control all images of our relations under identifications.
+
+A word in $W_N$ is reduced if it has no equal neighbors. For a cyclically reduced word we require this also at the join. For the use of random words in small cancellation theory see Ollivier \cite{Ol05}. Olshanskii \cite{Ol} constructs an exponential supply of words with long subwords unique, counting words up to a length bound. We need many words at each exact even length, keeping all earlier choices, with the overlap condition imposed also after relabeling.
+
+{\samepage
+\begin{lemma}[Choice of relations]\label{p:choice23}
+Fix $N\ge3$. There are effective constants $\delta>0$ and $n_0>N$ with the following property. For every even $n\ge n_0$ we can choose $[\exp(\delta n)]$ cyclically reduced words of length $n$ in $W_N$, simultaneously at all lengths, such that
+\begin{enumerate}
+\item Every word becomes trivial on identifying any $2$ letters.
+\item For words of lengths $q\le n$ the $2$ readings in either cyclic direction, starting anywhere and with arbitrary relabelings by permutations, cannot agree for $\lceil q/12\rceil$ consecutive letters unless they are readings of the very same word, from the same position, in the same direction and with the same relabeling.
+\end{enumerate}
+The words can be chosen recursively.
+\end{lemma}
+\par}
+
+\begin{proof}
+Let $G$ be the intersection of the kernels of the pair identifications. The even subgroup of $W_N$ is free on the $N-1$ letters $a_i a_N$, $i<N$, by free reduction. Each kernel contains a nontrivial element of this subgroup, namely the product of the $2$ identified letters. A finite intersection of nontrivial normal subgroups in a nonabelian free group is nontrivial. Indeed $2$ such subgroups have a nontrivial commutator, since the centralizer of a nonidentity element is cyclic and no nontrivial normal subgroup is cyclic. These facts follow from the translation axes in the free group's tree. Thus choose a nontrivial reduced even word $U$ in $G$, for instance by enumeration. Every nontrivial reduced word in $G$ uses every letter, since identifying an unused letter with another one leaves the word unchanged.
+
+Choose a letter $x$ different from both ends of $U$, and distinct letters $s,t$ different from $x$. Put $V=xUx$. We have $2$ blocks
+$$sV^{\pm1}s\,tVt$$
+of the same even length $L$, distinct since $U$ has infinite order. Both are reduced, belong to $G$ and can be concatenated without cancellation. For $n=Lm+2j$, $0\le j<L/2$, use $m-1$ independent fair choices of blocks, and one fixed block of length $L+2j$ at the end. For the latter replace the first $V$ in the positive block by $vVv^{-1}$, where $v$ has length $j$ and alternates between $x$ and $t$, ending in $t$ for $j>0$. Take the empty word for $j=0$. The resulting word is cyclically reduced. Any cyclic interval of length $d$ contains at least $d/L-4$ complete random blocks, allowing for $2$ cut blocks and the fixed block. Thus its probability of matching a prescribed string is at most $2^{4-d/L}$.
+
+Take $\delta=(\log 2)/(100L)$. At length $n$ the probability that the word violates the overlap condition against itself is at most
+$$2n^2 N!\,2^{5-n/(24L)}$$
+for $n$ sufficiently large. To see this, fix the first interval of length $d=\lceil n/12\rceil$, a relative permutation and an isometry of the cyclic positions. For a reflection, the $2$ open semicircles cut by the reflection axis are exchanged. At least $(d-1)/2$ consecutive positions of the interval lie in one of them. The complete random blocks there are determined by the letters in the other one in case of agreement. For a nonzero shift with disjoint intervals the same argument uses the entire first interval. For overlapping intervals interchange them if necessary, writing the second as a forward shift by $0<b<d$. The first $b$ letters of the union determine, by repetition with the permutation, the whole second interval. Condition on the blocks meeting these $b$ letters. The complete random blocks inside the second interval are independent of them. For zero shift the interval contains a complete block and hence every letter, forcing the permutation to be the identity. Taking the union bound proves the estimate.
+
+Choose the words in order of length and one at a time within each length. A bad event at one starting position and old length $q\le n$ is agreement of $\lceil q/12\rceil$ letters with any reading of any earlier word of length $q$ with any permutation. We need only forward readings of the candidate, since the old readings already include reversals. Its probability is at most
+$$2q N!\,\exp(\delta q)\,2^{4-q/(12L)}$$
+Events involving a common random block are neighbors. An event at length $q$ has at most $q+l+4L+4$ neighbors of length $l$, by the possible starting positions on the circle.
+
+Put $x_q=\exp(-2\delta q)$. Take $n_0$ so large that for all $n,q\ge n_0$ the self-agreement bound is below $\exp(-2\delta n)$, the old-word bound is below $\exp(-4\delta q)$, $n_0>100L+N$, $x_q\le1/2$, and
+$$2\sum_{l\ge n_0}(l+4L+5)x_l<\delta$$
+These requirements are effective by geometric decay. The product of $1-x_l$ over the neighbors of an event at $q$ is at least $\exp(-\delta q)$, since $\log(1-x)\ge-2x$ for $0\le x\le1/2$. Thus each event has probability at most $x_q$ times that product. The local lemma of Erd\H{o}s and Lov\'asz \cite{EL}, in its asymmetric form, gives probability at least $\prod_{q\ge n_0}(1-x_q)^n\ge\exp(-\delta n)$ of avoiding all old events. Indeed induct on the number of other events conditioned to be absent. For the conditional probability of one event, first omit conditioning on its neighbors in the numerator, giving its unconditional probability by independence from the nonneighbors. The conditional probability of avoiding the neighbors in the denominator is at least the product of their $1-x_l$ by induction and the chain rule. This proves the bound $x_q$, and multiplying the complementary bounds proves the assertion. Subtracting the self-agreement estimate still leaves positive probability. Searching through finite strings now suffices at every step.
+\end{proof}
+
+{\samepage
+\begin{lemma}[The change in a moment]\label{p:increment23}
+Choose any subcollection of the words in Lemma~\ref{p:choice23}. Impose them as relations in $W_\infty$ with all their relabelings, taking the normal closure. At rank $N$ the diagonal group is infinite with no odd torsion. If the relations of length below $n$ have been chosen, adding $k_n$ words of length $n$ and arbitrary longer words leaves all shorter moments unchanged and increases the moment of degree $n$ by exactly $2nk_n$.
+\end{lemma}
+\par}
+
+\begin{proof}
+At rank $N$ it suffices to impose the permutations of the chosen words in $W_N$. Indeed retract all other letters onto one of the first $N$. The resulting relations are either trivial by identification or permutations. Conversely all these permutations occur. The group still maps onto the free product on $2$ involutions by identifying letters, and all relations have even length.
+
+Here are the details of small cancellation with involutions. A piece is a common initial segment of $2$ distinct words of the symmetrized set. The condition $C'(\lambda)$ means that each piece has length strictly less than $\lambda$ times the length of either word.
+
+In the ordinary free group on $X_1,\ldots,X_N$ lift every permuted relator by using exponents alternately $+1,-1$ and also $-1,+1$. Take all cyclic shifts and inverses. This is a symmetrized $C'(1/12)$ presentation by the overlap condition in Lemma~\ref{p:choice23}. Indeed after erasing signs $2$ different readings either already have different underlying readings, or have opposite first signs. The quotient admits the automorphism $\alpha$ sending every $X_i$ to $X_i^{-1}$, and the maps $a_i\to(X_i,\alpha)$ into the semidirect product by the group of order $2$ respect all the relations. Thus every even trivial word has trivial alternating lift. Conversely erasing the signs maps the ordinary presentation to our group.
+
+We use the diagram argument of Lyndon and Schupp for Greendlinger's lemma \cite{LS23}. In this ordinary presentation every nonempty cyclically reduced trivial word is a cyclic relator or has $2$ disjoint cyclic subwords each reading more than $3/4$ of a relator. We give details, allowing a boundary with repeated vertices. Only finitely many relators occur in a diagram.
+
+Induct on the length of the boundary reading of a reduced planar van Kampen diagram. If its exterior contour visits a vertex twice, split there into $2$ nonempty shorter closed paths. Their labels are trivial by simple connectivity, and freely reduced as subwords of the boundary. Cyclically reducing either label leaves a nonempty trivial core. By induction that core is a cyclic relator or has $2$ disjoint long arcs. At most one of these arcs can cross the cut in writing the core as a linear word. Thus each path supplies one long subword, as required.
+
+We may therefore assume a simple exterior contour. Suppress vertices of degree $2$, treating a lone cycle separately. There are no leaves since face labels and the boundary word are cyclically reduced. Write $V,E,F$ for the numbers of vertices, edges and bounded faces. We have
+$$V-E+F=1,\qquad 3V\le2E$$
+by Euler's formula and the lower bound on the degrees. On each bounded face let $i$ count internal sides and $b$ exterior sides, with multiplicities. Every internal edge is counted twice and every exterior edge once. Thus
+$$\sum_{\rm faces}(6-i-2b)=6F-2E=6+4E-6V\ge6$$
+where the sum is over the bounded faces.
+
+Internal sides are pieces by reduction. If both sides of an edge are incident to the same face, the opposite readings are distinct by Lemma~\ref{p:choice23}. For $b=0$ the contribution is negative by small cancellation. For $b\ge2$ successive exterior sides on the face must be separated by at least one internal side. Otherwise simplicity of the contour leaves their common vertex of degree $2$. Thus $i\ge b$ and the contribution is nonpositive. A positive contribution requires $b=1$ and $i\le3$. It is at most $4$, so there are at least $2$ such faces. Their exterior sides give disjoint boundary subwords, each omitting at most $3$ pieces from its relator. This statement passes to the underlying letters by the alternating lift.
+
+A nontrivial element of odd finite order would have a shortest representative $w$ up to conjugacy, of even length by parity and cyclically reduced. Some positive power is trivial. A cyclic reading of this power contains a part of a relator of length $l$ covering more than $3l/4$ letters. If $|w|\le l/2$, $2$ readings of that relator separated by $|w|$ agree for more than $l/4$ letters, contrary to the overlap condition. Otherwise the overlap contains more than $l/2$ letters in one cyclic reading of $w$, so replacing them by the complementary part shortens it, also impossible.
+
+Suppose a word of length at most $n$ is newly trivial. Take a shortest such word. It is cyclically reduced. Any overlap of more than half an old relation would shorten it while keeping it newly trivial. The $2$ disjoint arcs of the diagram alternative would therefore both be longer than $3n/4$, which is impossible. Thus the shortest word has length exactly $n$ and is one of the new cyclic relators. The same argument now applies to every newly trivial word of that length. Conversely each new relator was nontrivial before, since otherwise it would share more than half of an old relator, contrary to the overlap condition. Finally each chosen word supplies precisely $2n$ equality patterns, since the overlap condition ensures that cyclic readings and reversals are all different even up to permutations. This proves the increment formula.
+\end{proof}
+
+\section{Prescribing the primes}
+
+For a $\mathbf Z_p$-valued measure of norm $1$ on $\mathbf Z_p$ the moment of $(x)_n=x(x-1)\ldots(x-n+1)$ must be divisible by $n!$ in $\mathbf Z_p$. A new orbit of relations lets us change that moment by $2n$. We first check the divisibility already furnished by the old returns.
+
+{\samepage
+\begin{theorem}[Prescribing the primes of a character law]\label{p:realize23}
+For every $N\ge3$ there are effective $\delta>0$ and $n_0>N$ as above. Let $S$ be any set of primes such that
+$$p>n_0\quad(p\in S),\qquad \sum_{p\in S}\frac{\log p}{p-1}\le\delta/2$$
+There is a normal subgroup $H$ of $W_\infty$ invariant under all maps of the letters such that $\Gamma_N$ is infinite and the main character of the associated easy family at rank $N$ has a bounded law of norm $1$ on $\mathbf Z_p$ for every $p\in S$, without dilation. At every other prime it has no compact realization of any finite order, even after an invertible affine change. Thus $S_{\rm dil}=S_{\rm aff}=S$. There are continuum many distinct moment sequences with these properties.
+\end{theorem}
+\par}
+
+\begin{proof}
+Use the words of Lemma~\ref{p:choice23}, deciding how many to take at each even length $n\ge n_0$. For every $p\in S$ we maintain a symmetric $\mathbf Z_p$-valued measure of norm $1$ on $\mathbf Z_p$ giving the moments already fixed. To start with, all degrees below $n_0$ are less than $p$, so any integral moments with mass one are possible there. Indeed interpolation at consecutive integers starting at zero has unit Vandermonde determinant, and averaging with reflection preserves the moments since the odd ones vanish and $p$ is odd.
+
+Let $c_n$ denote the moment at degree $n$ before the new choices, and $u_{n,p}$ that of the current local measure. It suffices to arrange
+$$c_n+2nk_n=u_{n,p}\ (p^{v_p(n!)})$$
+for all $p\in S$. Indeed the signed sum $\sum_{i=0}^n(-1)^{n-i}\binom ni\delta_i$ kills smaller degrees and gives $n!$ at degree $n$. Add a $\mathbf Z_p$-multiple of its symmetrization to obtain the desired moment. The norm remains $1$ by the mass, and the next odd moment vanishes.
+
+The potential difficulty is division by $n$. If $a=v_p(n)>0$ then
+$$c_n=m_{n/p}=u_{n,p}\ (p^a)$$
+The first congruence follows by rotating ordinary returns, since there is no $p$-torsion by Lemma~\ref{p:increment23} and $p>N$. Explicitly the words which are not $p$-fold repeats have orbits of size divisible by $p^a$, while a $p$-fold repeat is a return exactly when the shorter word is. Divide by the unit $N!$ after summing over permutations. The second congruence follows from $x^n=x^{n/p}\ (p^a)$ on $\mathbf Z_p$, by Euler's theorem for units and $n/p\ge a$ otherwise. Thus all conditions on $k_n$ specify one residue class modulo the finite product
+$$M_n=\prod_{p\in S}p^{v_p(n!)-v_p(n)}\le\exp(\delta n/2)$$
+by the Chinese remainder theorem. Increase $n_0$ in advance so that $2\exp(\delta n/2)<\exp(\delta n)$ for $n\ge n_0$. The representative $0\le k<M_n$ and $k+M_n$ are both available. Choose the indicated number of relations from the list, in its given order. All preceding moments are unchanged by Lemma~\ref{p:increment23}. At each selected prime the resulting polynomial functional is bounded by one, since every finite prefix is so realized. Polynomial density on $\mathbf Z_p$ gives the required measure.
+
+For exclusion at a prime $q\notin S$ and any $T\ge1$ reserve infinitely many even stages $n>2T$, with $q\nmid n$ for odd $q$ and $n=2$ modulo $4$ for $q=2$. Such disjoint reservations exist by scheduling the countably many requests in succession, leaving infinitely many stages free. The $2$ choices differ by $2nM_n$ in the moment, a unit at odd $q$ and of valuation $2$ at $2$. We can therefore make $m_n$ differ from $m_{n-2T}$ modulo $q$, respectively modulo $8$. This contradicts eventual periodicity at every excluded prime by Lemma~\ref{p:integral}, since we can pull any affine change back to a compact set. The free stages give the asserted cardinality by the first degree of disagreement.
+\end{proof}
+
+This answers the question in \cite{GL} affirmatively at each fixed rank $N\ge3$ and every sufficiently large prime $p$. The family may depend on $p$. For a fixed family and rank the density bound still applies. At rank $2$ Corollary~\ref{p:easyinf} excludes every prime. A nonempty $S$ also forces a non-D-finite moment series, by the finite support theorem and the infinite real support of the character law. For finite or decidable $S$ the relations can be chosen effectively. The old moments at any finite stage can be computed by the length-decreasing replacements in the proof of Lemma~\ref{p:increment23}, and the local targets can be computed by interpolation through degree $n-1$ at the consecutive integers and reflection. The latter interpolation has integral weights at the selected primes since its cardinal polynomials are integer-valued on $\mathbf Z_p$. Indeed the cardinal polynomial at $i$ for the nodes $0,\ldots,n-1$ is $\binom xi\binom{n-1-x}{n-1-i}$, and its integral against the current local measure is precisely the corresponding weight. Only primes at most $n$ enter a nontrivial test. No efficient running time is asserted.
+
+{\samepage
+\begin{corollary}[An explicit range at rank $3$]\label{p:ternary23}
+In Theorem~\ref{p:realize23} at $N=3$ we may take $n_0=900$ and $\delta=(\log 2)/46$. In particular every single prime $p\ge907$ works.
+\end{corollary}
+\par}
+
+\begin{proof}
+We can use $8$ in place of $12$ in Lemma~\ref{p:choice23}. Indeed the exterior arcs in Lemma~\ref{p:increment23} then read more than $5/8$ of a relator, which suffices for the argument with $2$ arcs. In the torsion argument $5/8-1/2=1/8$, with strict inequality for the actual length of agreement. At rank $3$ every balanced word becomes trivial on identifying any pair. On $2$ involutions a balanced word reduces to the empty word, since cancellation preserves balance and a nonempty reduced word of even length alternates.
+
+For even $n\ge900$ put $m=(n-12)/2$. Form the cyclic word
+$$Y\,A\,Z^{-1}\,B$$
+from reduced strings $Y,Z$ of length $m$ with the same vector of differences between odd and even letter counts. Use for $A,B$ suitable permutations of $abcabc$ to avoid cancellation at both joins of each block. Indeed we can choose distinct first and last letters avoiding one forbidden letter each. Fix one admissible pair of connectors for each $(Y,Z)$. Reversing the second string multiplies its difference vector by $(-1)^{m-1}$, and placing it after $m+6$ letters supplies the further factor $(-1)^m$. Thus the vectors cancel for either parity of $m$. The resulting word is balanced and cyclically reduced.
+
+For every old length $q\le n$ put $h_q=\lceil(\lceil q/8\rceil-6)/2\rceil$. A cyclic interval of length $\lceil q/8\rceil$ meets at most one connector and contains $h_q$ consecutive positions of $Y$ or $Z^{-1}$. Forbid all matches of length $h_q$ with old readings inside each separate string. A uniform reduced string on $3$ letters is given by its first letter and independent fair increments $\pm1$ modulo $3$. The strings agree up to a permutation precisely when their increments agree up to simultaneous sign.
+
+At each starting position the probability of a forbidden match at $q$ is at most
+$$4q\,2^{q/46}2^{1-h_q}\le64q\,2^{q/46-q/16}$$
+There are at most $q+l$ neighbors at length $l$ in the increment variables. Take $x_q=64q\,2^{-q/26}$. By geometric summation
+$$2\sum_{l\ge900}(1+l/900)x_l<0.0004,\qquad (\log 2)(1/16-1/46-1/26)>0.0015$$
+Since $x_q<1/2$, the product over neighbors of $1-x_l$ is at least $\exp(-0.0004q)$. The same local lemma gives at least $3\cdot2^{m-1}\exp(-0.0004m)$ allowed strings. There are at most $(m+1)^2$ possible difference vectors since the sum is fixed and each coordinate has at most $m+1$ possibilities. By Cauchy-Schwarz the number of ordered pairs with matching vectors is at least the square of the number of allowed strings divided by $(m+1)^2$. The pairs give distinct words, so they account for a proportion of at least
+$$\frac{3\exp(-0.0004n)}{2^{13}(n/2+1)^2}$$
+among the $3\cdot2^{n-1}$ reduced strings.
+
+For the self-agreement test in a reduced string of length $n$, the same shift and reflection argument forces a cyclic interval of length at least $(\lceil n/8\rceil-1)/2$ from the complementary letters. In the zero shift case a nonidentity permutation cannot fix $2$ distinct letters, so no such match occurs on our cyclically reduced candidates. For an interval of length $b$ the complement has at most $2$ linear parts, with at most $(3/2)^2 2^{n-b}$ choices of letters. Summing over at most $12n^2$ comparisons bounds the proportion lost by $48n^2 2^{-n/16}$. This is smaller than the preceding lower bound at $900$ and their ratio decreases thereafter. Thus the greedy choice always succeeds. Finally $(\log 907)/906<(\log 2)/92$, as required. For instance one can check $907^{92}<2^{906}$ with integers, and the weight decreases thereafter.
+\end{proof}
+
+At the other end of the range the estimate of Corollary~\ref{p:easyinf} excludes $2$ and $3$ in rank $3$. To test the next $2$ primes we use the identifications of letters, which are essential in addition to the permutation symmetry.
+
+{\samepage
+\begin{proposition}[Exclusion at $5$ and $7$]\label{p:small23}
+Let $H$ be a normal subgroup of $W_\infty$ invariant under all maps of the letters, including identifications. Suppose the diagonal group $\Gamma_3$ of the associated easy family is infinite. Let $p=5$ or $7$. If $\Gamma_3$ has no element of order $p$, no invertible affine change gives a finite-order realization on $\mathbf Z_p$.
+\end{proposition}
+\par}
+
+\begin{proof}
+Use letters $a,b,c$ and write $e$ for the common order of the pair products, possibly infinite. All relations are even, since identifying all letters in an odd relation would kill every generator. For any relation each difference of odd and even counts for one letter is divisible by $e$, meaning zero for infinite $e$. Indeed identify the other $2$ letters. For a $p$-return the same argument uses the prime-to-$p$ part of $e$, even without the torsion hypothesis.
+
+We can exclude virtually abelian groups by the D-finiteness argument of \cite{GL} and Section~\ref{p:adelic}. Thus $e\ge4$. Indeed $e\le2$ gives a finite group. For $e=3$ the even subgroup has generators $x=ab$, $y=bc$ with $x^3=y^3=(xy)^3=1$. Write $d=yx^{-1}$ and $d_i=x^idx^{-i}$. Then $d_0d_1d_2=d_1d_0d_2=1$, giving an abelian subgroup of index at most $3$. Also $abcabc$ cannot be a relation, since it is the commutator of $ab$ and $cb$, which generate the even subgroup.
+
+By Theorem~\ref{p:short} there must be a cyclically reduced relation of length at most $p+1$, since $p$-returns are ordinary returns. Through length $6$ the differences must vanish. The only cyclically reduced balanced possibility is $abcabc$ up to relabeling. At length $8$ balance is impossible, since some letter occurs at least $4$ times and would have to fill one parity. For $e=4$ the opposite parity must then also be constant, by divisibility of the differences. Thus only $p=7$, $e=4$ remains, with the alternating pair relations of length $8$.
+
+There is no cyclically reduced relation of length $10$. Indeed some letter $c$ occurs twice, once at each parity, since each multiplicity is even and at most $5$, and $2$ letters alone would give order dividing $5$. Between the occurrences of $c$ the runs alternate and have lengths $2,6$ or $4,4$. The difference for $a$ is a signed sum of the $2$ half lengths. For $2,6$ divisibility by $4$ forces the signs to agree, and shortening the run of $6$ by the pair relation gives a balanced cyclic relation of length $6$. For $4,4$ both runs represent $(ab)^2$, which would then commute with $c$. By relabeling every pair square is central, giving a finite group since these squares are involutions and the quotient by them is finite abelian.
+
+On the tree of degree $3$ the counts at a specified vertex of distance $j$ obey $u_{k+1,0}=3u_{k,1}$ and $u_{k+1,j}=u_{k,j-1}+2u_{k,j+1}$ for $j>0$, starting with $u_{0,j}={\bf1}_{j=0}$. The free averages at lengths $2,4,8,10$ are $(u_{k,0}+3)/6$, giving $1,3,91,591$. There are $6$ new reduced words at length $8$ and $6$ at length $10$, the latter by conjugation by the third letter. Since $u_{10,8}=19$, we get $m_8=92$ and $m_{10}=611$. Theorem~\ref{p:finiteghost} and Lemma~\ref{p:ghost} require $m_8=\xi m_2\ (7)$ and $m_{10}=\xi m_4\ (7)$. The first forces $\xi=1$ and the second fails.
+\end{proof}
+
+Thus in the remaining case $e=4$ the words representing the identity through length $10$ are exactly those for the Coxeter system
+$$a^2=b^2=c^2=(ab)^4=(bc)^4=(ca)^4=1$$
+Indeed the pair relations hold and the cyclic reduction above leaves no other possibilities. Tits' solution of the word problem \cite{Ti} gives a test in this range by deleting adjacent equal letters and interchanging $xyxy$ with $yxyx$ for distinct letters $x,y$. The program \texttt{reflections.py} uses the geometric representation and multiplies $3$ reflections over $\mathbb Z[\sqrt2]$. It gives $549$ and $3663$ ordinary returns at lengths $8$ and $10$, hence the same averages $92$ and $611$. The exclusion of further short relations uses the preceding argument.
+
+There is a consequence for the diagonal group itself. Recall that the cogrowth series counts all words representing the identity, with repetitions allowed. Garrabrant and Pak \cite{GP} have constructed examples in linear groups for which the return counts are not P-recursive.
+
+{\samepage
+\begin{corollary}\label{p:cogrowth}
+For the groups constructed in Theorem~\ref{p:realize23} with $S\ne\emptyset$, the cogrowth series of $\Gamma_N$ in its $N$ distinguished involutions is not D-finite. Every proper subalphabet has an algebraic return series.
+\end{corollary}
+\par}
+
+\begin{proof}
+Write $F(z)=\sum_{n\ge0}m_nz^n$ and let $R(z)$ be the cogrowth series. For any nonempty proper subalphabet, send the remaining letters to one of the retained letters. Every defining relation disappears by Lemma~\ref{p:choice23}. Thus the subgroup on the retained letters is their free product, since the map to this free product is a left inverse to the natural map into $\Gamma_N$.
+
+Only the identity permutation uses the full alphabet. Writing $t(\sigma)$ for the number of fixed letters, the character formula gives
+$$N!F(z)=R(z)+\sum_{\sigma\ne id} G_{t(\sigma)}(z^2)$$
+where $G_0=1$. The sum is algebraic by Section~\ref{p:windows}. If $R$ were D-finite, so would be $F$. At any $p\in S$, Section~\ref{p:adelic} would then give finite Hankel rank, contradicting the infinite real support.
+\end{proof}
+
+\section{Simultaneous prescriptions}
+
+If a relation on $d$ letters becomes trivial under each identification of a pair, it does not affect the smaller ranks. To use this observation at all ranks we must also control how far the words chosen at different ranks can agree.
+
+{\samepage
+\begin{corollary}[All ranks]\label{p:allranks23}
+There are effective constants $n_0(d)>d$ and $\delta_d>0$ for every $d\ge3$ such that the construction of Theorem~\ref{p:realize23} can be made simultaneously in one category at all these ranks. At rank $d$ take any set $S_d$ of primes above $n_0(d)$ with $\sum_{p\in S_d}(\log p)/(p-1)\le\delta_d/2$, independently for each $d$.
+\end{corollary}
+\par}
+
+\begin{proof}
+At rank $d$ modify the blocks of Lemma~\ref{p:choice23} as follows. Order the pairs $i<j$ and form the successive left-nested commutators of the words
+$$y_{ij}a_i a_j y_{ij}^{-1}$$
+using $[A,B]=ABA^{-1}B^{-1}$. Each $y_{ij}$ reads a repeated permutation of all $d$ letters for at least $2d$ positions. Choose its first letter different from the first letters of the initial and preceding words when applicable, and choose its length to end outside $\{a_i,a_j\}$. These choices prevent cancellation, since each partial commutator begins with the initial first letter and ends with the most recent first letter. Identifying any pair kills the resulting word $U$. For the filler $v$ of length $j>0$ read a repeated permutation, starting away from $s$ and ending away from $x$. This is possible for every $j$ since there are at least $3$ letters.
+
+An interval using at most $r<d$ letters has length at most $3r+4$. Indeed, it meets at most $2$ of the long runs $y_{ij}^{\pm1}$ since it cannot contain one, and uses at most $r$ consecutive letters of each run. Between them there are at most $4$ single letters and at most one run $v^{\pm1}$ contributing at most $r$. The same bound holds for intervals ending in a gap. Take the thresholds $n_0(d)$ strictly increasing and larger than $12(3d+4)$. An overlap of the forbidden length between ranks $r<d$ would exceed $3r+4$, which is impossible. Within a rank the compared intervals contain every letter, so relabelings into a larger alphabet cause no extra coincidences.
+
+Take the normal closure in $W_\infty$ of all injective relabelings of the chosen words at all ranks. Further letter maps either give another relabeling or kill the word. Retraction onto any $W_d$ shows that exactly the resulting relators on at most $d$ letters present the diagonal group there. The small cancellation argument applies to this entire presentation. At length $n$ only finitely many ranks are active. Choose their counts in increasing order of rank. A new relation on $d$ letters changes the moment at each rank at least $d$ by $2n$ and leaves lower ranks alone, since it adds exactly the same new equality patterns wherever those letters are available. Thus the same congruences can be imposed successively. Before a rank is active all its indices are below its prescribed primes. This proves the assertion.
+\end{proof}
+
+{\samepage
+\begin{corollary}[Size of the prime sets]\label{p:entropy23}
+In Corollary~\ref{p:allranks23} one may take $\delta_d=\log((d-1)!)/(32d)$ with sufficiently large effective thresholds. In particular the allowed sum grows without bound with the rank.
+\end{corollary}
+\par}
+
+\begin{proof}
+Keep $U$ and the filler $v$ of that construction. In each block $sV_1s\,tV_2t$ choose $V_i=yUy^{-1}$ independently, where $y$ is the concatenation of $M$ permutations of the $d$ letters each starting with $x$, followed by a final $x$. For $M$ sufficiently large there are $A=((d-1)!)^{2M}$ distinct reduced blocks of length $L=4Md+2|U|+8\le5Md$. An interval on $r<d$ letters meets at most $2$ long runs, now including $y^{\pm1}$. Each supplies at most $2r$ positions, as an interval meeting $3$ successive permutations contains a complete one. Thus $5r+4$ replaces $3r+4$, and increasing the thresholds as before keeps the different ranks separated.
+
+Use uniform independent blocks in Lemma~\ref{p:choice23}. The bounds for self-agreement and old-word events become
+$$2n^2 d!\,A^{5-n/(24L)},\qquad 2q d!\,\exp(\delta_d q)\,A^{4-q/(12L)}$$
+since fixing a complete random block costs a factor $1/A$. Put $\eta=\delta_d/100$. As $(\log A)/L\ge64\delta_d/5$, the displayed bounds are below $\exp(-2\eta n)$ and $\exp(-4\eta q)$ respectively for large lengths. Repeat the local lemma estimate with $x_q=\exp(-2\eta q)$ and tail bound $\eta$ in place of $\delta$. This allows $[\exp(\delta_d n)]$ words at every sufficiently large even length as claimed.
+\end{proof}
+
+The same argument gives more room for the primes. Fix a rational $0<\varepsilon<1$ and write $g_d=\log((d-1)!)/(16d)$. In Corollary~\ref{p:allranks23}, allowing larger effective thresholds, it suffices that
+$$\sum_{p\in S_d}\frac{\log p}{p-1}\le(1-\varepsilon)g_d$$
+Indeed use the $C'(1/8)$ version of Lemma~\ref{p:increment23} as in Corollary~\ref{p:ternary23}. In the preceding block construction put $\delta=(1-\varepsilon/2)g_d$ and choose $M$ so large that $\rho=(\log A)/L>8\delta$, possible since $\rho\to8g_d$. For self-agreement and old matches the probability bounds are now
+$$2n^2 d!\,A^{5-n/(16L)},\qquad 2q d!\,\exp(\delta q)\,A^{4-q/(8L)}$$
+Take $0<\eta<\min(\rho/32,(\rho/8-\delta)/4)$. The local lemma applies with the same $x_q=\exp(-2\eta q)$ as soon as the thresholds are sufficiently large. This supplies $[\exp(\delta n)]$ candidates while $M_n\le\exp((1-\varepsilon)g_d n)$. In particular the $2$ choices needed in the proof are available. Even multiplying the modulus by $\exp(\varepsilon g_d n/4)$ leaves an exponential margin, since $(1-\varepsilon)g_d+\varepsilon g_d/4<\delta$.
+
+The freedom in the relator counts gives control of the local orders, even on every ball. Write $b_n=\Lambda(\binom{x}{n})$ as in Lemma~\ref{p:mahlerorder}.
+
+{\samepage
+\begin{corollary}[Local orders and interpolation]\label{p:orders23}
+In the construction of Theorem~\ref{p:realize23} or Corollary~\ref{p:allranks23}, at each selected rank and each $p\in S$ we can prescribe any integer $h_p\ge0$ as the least order on any compact set, attained on $\mathbf Z_p$. We can require this same order on every nonempty open ball in $\mathbf Z_p$, with the restricted functional of norm $1$ on each ball when $h_p=0$. Here the prescribed sets refer to finite order. The primes with bounded laws are exactly the selected primes of order zero.\par\nobreak
+More precisely put $l_p(n)=h_p[\log_p n]$ for $n\ge J_p$ and zero earlier, with $J_p$ sufficiently large. At every sufficiently large even $n$ we can prescribe independently the residues of $p^{l_p(n)}b_n$ modulo $p^{r_{n,p}}$ for integers $r_{n,p}\ge0$ satisfying
+$$\sum_{p\in S}r_{n,p}\log p\le\delta n/4$$
+Here $S,\delta$ refer to the given rank. This gives order at most $h_p$. For the exact orders on all balls leave $r_{p^k-1,p}=0$ for infinitely many $k$ at each $p$.
+\end{corollary}
+\par}
+
+\begin{proof}
+We maintain $v_p(b_j)\ge-l_p(j)$. Choose $J_p$ so $l_p(j)\le[j/p^2]$ for all $j$. At $p\mid n$ consider
+$$f(x)=(x^n-x^{n/p})/n$$
+On every residue disk in $\mathbf Z_p$ its Gauss norm is at most one. At a unit center the constant term is integral by Fermat lifting, and in degree $i>0$ after scaling the variable by $p$ both terms have valuation at least $i-1-v_p(i)$. At zero use $n/p\ge v_p(n)$. Translation by one preserves the maximum of the disk norms and $\Delta^{p^2}$ contracts it by at least a factor $p^{-1}$. Indeed translation by $p^2$ differs from the identity by such a contraction, and the middle binomial coefficients are multiples of $p$. Thus $v_p(\Delta^j f(0))\ge[j/p^2]$. Extending the prefix by $b_n=0$ therefore gives $m_n=m_{n/p}$ modulo $p^{v_p(n)}$, just as for the walk before the next relators are inserted.
+
+At even $n$ the legal counts now form one class modulo
+$$M'_n=\prod_{p\in S}p^{v_p((n-1)!)-l_p(n)}$$
+Indeed $l_p(n)\le v_p((n-1)!)$, and an increment of $2n$ in $m_n$ changes $b_n$ by $2/(n-1)!$. The preceding congruence is precisely the required compatibility. At odd $n$ symmetry replaces $\binom{x}{n}$ by its even part, an integer-valued polynomial over $\mathbf Z_p$ of smaller degree with integral Newton coefficients. The bounds follow by monotonicity. A step $M'_n$ changes each normalized coefficient by a unit at its own prime. The extra prescriptions multiply the modulus by at most $\exp(\delta n/4)$, leaving exponentially many choices, and the new modulus is still prime to every excluded prime. In the stronger range with $g_d$ we use $\varepsilon g_d n/4$ for the extra digits, by the same estimate on the margin. Thus the exclusions persist. At a reserved stage take the $2$ choices differing by the full enlarged modulus. Its additional prime factors all lie in $S$.
+
+For $J=a+p^d\mathbf Z_p$ with $a\in\mathbb Z$ and $d\ge1$ use arbitrarily large free indices $n=p^k-1$, cycling through the countably many balls with infinitely many visits to each. Require
+$$|\Lambda(Q)|=p^{h_p(k-1)},\qquad Q=\binom{x-a-1}{n}$$
+This costs at most an extra factor $p$ in the modulus, since $Q$ has the same leading coefficient and integral Newton coefficients. The factor fits in the exponential margin for large $k$, since $p\le n+1$. Distinct primes have distinct such indices. On disks of radius $p^{-k}$ the Gauss norm of $Q$ is at most one, and off $J$ it is at most $p^{d-1-k}$. Indeed at level $i\le k$ its numerator has $p^{k-i}$ factors in each residue class except that of $a$, which has one fewer. Off $J$ each level from $d$ to $k$ thus contributes one extra valuation. By Lemmas~\ref{p:cutoff} and \ref{p:mahlerorder} the part off $J$ contributes at most $O(p^{kh_p+d-1-k})$. The part on $J$ must attain the displayed size, impossible at any smaller order, and giving norm $1$ there at order zero. A smaller order on another compact set is excluded by Lemma~\ref{p:mahlerorder} and the integral Newton coefficients of $Q$.
+\end{proof}
+
+\section{Independent laws and decidability}
+
+The residues in Corollary~\ref{p:orders23} leave a choice of distinct moments at arbitrarily large degrees. We use this freedom to separate series even after differentiation.
+
+{\samepage
+\begin{corollary}[Differential independence]\label{p:indep23}
+With the prescriptions of Corollary~\ref{p:orders23} we can choose a continuum of examples such that all the ordinary moment series, indexed by example and selected rank, are differentially algebraically independent over $\mathbb C(z)$. Simultaneously the same assertion holds separately for the exponential moment series and the series $\sum_n b_n z^n$.
+\end{corollary}
+\par}
+
+\begin{proof}
+For each kind of series it suffices to avoid all nonzero differential polynomials over $\mathbb Q[z]$. After clearing denominators a relation over $\mathbb C[z]$ gives a dependence of finitely many columns of rational coefficients, and the rank is unchanged by scalar extension.
+
+From any finite stage consider a finite list of independently continued examples, allowing several ranks within each one. We can force a specified differential polynomial $P$ to be nonzero by extending the prefixes finitely. Induct on its total degree in the series and their derivatives, the constant case being immediate. Choose a series $F$ of highest rank occurring and force some nonzero formal partial derivative with respect to a jet of $F$ to be nonzero after evaluation by induction. Let $q_j$ be the evaluated partials with respect to $F^{(j)}$. Extend far enough to fix the finite minimum $t=\min_j(ord_z q_j-j)$ and the coefficients at this minimum.
+
+At a sufficiently large even $n$ vary the count at that rank in that example, keeping lower ranks and other examples fixed. Higher ranks can be completed afterwards. The series changes first by $c z^n$, $c\ne0$, since the respective diagonal factors are $1,1/n!,1/n!$. The change in the coefficient of degree $n+t$ of $P$ is
+$$c\sum_j [z^{t+j}]q_j\,(n)_j$$
+with $(n)_j$ the falling factorial. Products of $2$ changes have larger order. This polynomial in $n$ after division by $c$ is nonzero, so one choice succeeds.
+
+Build a binary tree of prefixes, splitting each node by distinct legal counts. After each split enforce the first $k$ requirements at level $k$ on all lists of distinct node and rank pairs in the first $k$ ranks, extending the finitely many prefixes in turn. Include the exclusions and ball tests in this scheduling. Every finite collection of distinct paths eventually has separate nodes, proving the claims.
+\end{proof}
+
+Faro\ss{} and Volz \cite{FV} give a recursively enumerable category of partitions with undecidable membership and counting problems. Pak and Soukup \cite{PS} prove undecidability for congruences of cogrowth counts. Here we fix the prime and ask about boundedness of the character law, even when membership is decidable.
+
+There is a corresponding limitation on deciding the bounded law question for a specified family. Here the input is a program deciding membership of words in the normal subgroup of $W_\infty$. We require a total decision procedure, and restrict to families known to have infinite diagonal group at the specified rank.
+
+{\samepage
+\begin{corollary}[A fixed prime and a variable family]\label{p:decide24}
+Fix any rank $N\ge3$ and any prime $p$ allowed as a singleton in Theorem~\ref{p:realize23}, including $N=3$ and $p\ge907$ by Corollary~\ref{p:ternary23}. There is no algorithm deciding from such an input whether the main character at rank $N$ admits a bounded law after a nonzero dilation at $p$. This still holds under the promise that the possibilities are a law of norm $1$ without dilation or no compact realization of any finite order after any invertible affine change. The examples may all have decidable word problem and diagonal group at rank $N$ which is not finitely presented.
+\end{corollary}
+\par}
+
+\begin{proof}
+Use the single-rank construction. At every sufficiently large even length require at least one new relation. Indeed with $0\le k<M_n$ the chosen representative we may use $k+M_n$ and $k+2M_n$, since $3M_n<\exp(\delta n)$ eventually. To a machine on blank input associate the following rule. At even length $n$ simulate its first $n$ steps. If it has not halted use $S=\{p\}$. Once a halt is detected use $S=\emptyset$ thereafter, scheduling exclusions at every prime, including $p$. Fix all unused choices by a deterministic rule. If it never halts we obtain the law of norm $1$. After any halt the finite prefix already chosen does not interfere with the exclusions, which require only the later stages. A decision would therefore solve the halting problem.
+
+For a word using $d$ letters retract to these letters. If $d<N$ all relators disappear. Otherwise take all injective relabelings into this alphabet. In the block construction the overlap bound survives because every compared interval of the required length contains all $N$ letters. For $N=3$ in the explicit construction use $C'(1/7)$ at the larger ranks. Every interval longer than $\lceil n/8\rceil$ contains all $3$ letters, since an alternating stretch of that length would agree with its shift by one after interchanging the $2$ letters, contrary to the self-agreement test. Thus an overlap longer than $\lceil q/8\rceil$ in a shorter relator of length $q$ forces the $2$ relabelings to have the same set of $3$ letters. The original bound now applies, and $\lceil q/8\rceil<q/7$ for $q\ge900$. Freely and cyclically reduce the word. Replace any segment longer than half a relator in a cyclic reading by the complementary inverse, and repeat. The diagram argument with $C^\prime(1/7)$ gives a segment longer than $4/7$ of a relator for every nonempty cyclically reduced trivial word. Thus stopping at a nonempty word certifies nontriviality. Only relators of length at most twice the current word length can be used. All lists through that bound can be computed by finite simulation. Finally each selected word at rank $N$ survives if its entire orbit is omitted. Otherwise the diagram argument applied to that word, using only the other orbits, would give a forbidden overlap. Finite presentation would make the kernel on the fixed generators finitely normally generated. A finite list of normal generators would use only finitely many of our relators, a contradiction.
+\end{proof}
+
+For $3$ letters the auxiliary programs \texttt{turns.py} and \texttt{turns.cu} count cyclically reduced balanced words with no nontrivial symmetry under cyclic reading, reversal and relabeling. This gives a small check on the factor $2n$. The census alone cannot guarantee small cancellation between different words. The program \texttt{choice.py} checks the numerical inequalities of Corollary~\ref{p:ternary23} and finite instances of the differences used for Corollary~\ref{p:orders23}.
+
+\setlength{\parskip}{0pt}
+
+\section{Computational checks}
+
+\begingroup
+\setlength{\parskip}{3pt plus 2pt minus .5pt}
+
+The programs and reference outputs are available on the authors' GitHub pages (\href{https://github.com/teobanica}{teobanica} and \href{https://github.com/sapinedamo}{sapinedamo}). From the directory \texttt{code165}, run \texttt{python3 check.py} with Python 3.10 or later and assertions enabled. The program uses only the standard library and compares each output with its reference file, ignoring whitespace. The file \texttt{checks.txt} gives the expected output. The file \texttt{README.md} lists the programs and their reference files.
+
+For Lemma~\ref{p:ghost}, \texttt{moments5.py} counts returns and $p$-returns separately for the letters $1,-1,2$ in $\mathbb Z_{2p^2}$ at $p=2,3,5$. It checks the divisibility of successive differences and compares the $2$ counts $2$ levels apart in $48$ cases.
+
+For Example~\ref{p:walkfive}, \texttt{walk.py} counts returns separately for each set of fixed letters and compares the permutation average with the formula through length $40$. The first $4$ positive even moments give
+$$(m_2,m_4,m_6,m_8)=(1,11/3,24,185)=(1,2,4,0)\ (5)$$
+The sign taking $m_2$ to $m_6$ would send $m_4$ to $3$.
+
+For Theorem~\ref{p:short}, \texttt{moments5.py} compares the radial walk count with the square root formula for $0$ through $12$ letters and half-lengths up to $300$. In all $568$ cases with $2\le N\le12$ and $N<p\le257$ the free permutation average fails both signed shift tests by length $p+1$. The $2$ small-prime residues are checked on $192$ pairs with $3\le p\le N\le34$, taking the full permutation average before reduction.
+
+For Theorems~\ref{p:window} and \ref{p:short}, \texttt{blocks.py} compares the free walks computed by distance with the digit criterion for every rank from $2$ through $26,24,18$ at $p=3,5,7$, respectively. It reproduces the entries modulo $9$ at $3$ and at $N=15$ checks the first pair through modulus $81$. It computes the limiting fractions at $3,5$ in Theorem~\ref{p:proportion} by the finite sum over strings. It computes the rank $2p-4$ of the coefficient system for all odd primes through $31$ from the series expansions. The $2$ lists of Proposition~\ref{p:momenttest} and the digit criterion agree on $2\le N\le80$ at $3$ and $2\le N\le3124$ at $5$, giving $6$ and $74$ exceptions, respectively. The checks concern the finite counts and polynomial identities. The conclusions about local functionals require the convergence argument.
+
+For Theorem~\ref{p:exactcounts} and Corollary~\ref{p:firstranks}, \texttt{ranks.py} solves the successive conditions of Lemma~\ref{p:leading} on the remaining moments. At $5,7,11$ it finds $7,12,10$ strings respectively, computes the first ranks and compares the limits as exact fractions. It counts the lifts at $b=pj-1$ for $1\le j\le2p$. For example, the first $3$ counts are
+$$\begin{array}{|c|r|r|r|}\hline
+p&E_p(p-1)&E_p(2p-1)&E_p(3p-1)\\ \hline
+5&74&237021&740710840\\ \hline
+7&0&101134&83290249675\\ \hline
+11&0&0&0\\ \hline
+\end{array}$$
+At $11$ we still have $E_{11}(43)=0$ before reaching $146409$ at $b=54$. The forward differences of $Q_p$ of order $p-2$ are all $1$ in this range. Independently, at $5$ it sums Stirling numbers of the second kind to recover the interval $801\le N\le874$ among $2\le N\le3124$.
+
+For Lemma~\ref{p:affinetree}, Theorem~\ref{p:precision} and Corollary~\ref{p:dyadic}, \texttt{precision.py} checks the first obstructing precision by direct averaging. It tests affine dependence at consecutive points in each class and sums the fixed point terms before reduction. The direct comparisons start at rank $2$ and reach ranks $18,26,24,18$ at $p=2,3,5,7$, respectively. At $p=3$ the distribution of the first obstructing precision for $2\le N\le419$ is
+$$\begin{array}{|c|c|c|c|c|c|}\hline
+\beta&0&1&2&3&4\\ \hline
+\text{First failing modulus}&3&9&27&81&243\\ \hline
+\text{Number of ranks}&311&71&23&12&1\\ \hline
+\end{array}$$
+Thus the test modulo $3$ leaves $107$ ranks, and just one of these passes all the way through modulus $81$. These counts are independent of the proof by differentiation.
+
+For Proposition~\ref{p:fixed22}, Theorems~\ref{p:balanced22} and \ref{p:prefix22} and Corollary~\ref{p:ranks22}, \texttt{prefix.py} computes the direct product walk through length $48$ at $p=3,5,7,11$. It compares all reduced ranks through matrix size $25$ with the dihedral calculation. It checks the closest-root step for one-point spectra on rational inputs at $2,3,5,7$, and compares the balanced partition recursion with word enumeration for $2\le N\le5$ through length $6$. The ranks of the balanced averages at size $25$ are recorded separately. Finite ranks alone do not prove unbounded growth.
+
+For Lemma~\ref{p:increment23} and Corollary~\ref{p:ternary23}, \texttt{turns.cu} enumerates cyclically reduced words on $3$ letters of even lengths $4$ through $24$, with the first $2$ letters normalized. The successive differences modulo $3$ are signs, so the action on the letters changes all signs together or leaves them unchanged. The program tests nonidentity rotations and reflections up to this change. The independent program \texttt{turns.py} enumerates the letters themselves and tests every permutation. At length $24$ the $28243$ balanced normalized words include $25776$ with trivial symmetry. The $24$ rotations and the $2$ directions give
+$$\frac{25776}{2\cdot24}=537$$
+orbits of size $48$. The proof uses the estimates for all sufficiently large lengths. The optional CUDA run is recorded in \texttt{turns\_cuda.json}. To repeat it with the CUDA toolkit use \texttt{nvcc -arch=sm\_86 -O2 -o turns turns.cu} and then \texttt{./turns}.
+
+The program \texttt{choice.py} also checks the tree counts of Proposition~\ref{p:small23}. It uses rational bounds at length $900$, including $2^{-1/26}<9737/10000$ and $\log 2>56/81$ by the first $2$ terms of the series for $2\,arctanh(1/3)$. It checks the first eligible prime in Corollary~\ref{p:ternary23}. It also checks $38554$ finite difference divisibilities in Corollary~\ref{p:orders23} for the $7$ odd primes through $19$ and even multiples through $400$ by the recurrence for surjection counts.
+
+For Proposition~\ref{p:small23}, \texttt{reflections.py} updates $x_i$ to $-x_i+\sqrt2(x_j+x_k)$ while keeping the other coordinates fixed. It counts products equal to the identity matrix exactly over $\mathbb Z[\sqrt2]$. At~lengths $8$ and $10$ we add the contributions of the $3$ transpositions and divide by $6$, obtaining
+$$\frac{549+3}{6}=92,\qquad \frac{3663+3}{6}=611$$
+for the respective averages. The program also checks primality of $907$ and $907^{92}<2^{906}$. These finite calculations do not establish the existence of the infinite family.
+
+\endgroup
+
+\begingroup
+\begin{thebibliography}{99}
+\phantomsection\addcontentsline{toc}{section}{References}
+\interlinepenalty=10000
+\setlength{\itemsep}{4pt plus 1pt minus .5pt}
+\raggedright
+
+\bibitem{AA} R.R. Aidagulov and M.A. Alekseyev, On $p$-adic approximation of sums of binomial coefficients, \emph{J. Math. Sci.} \textbf{233} (2018), 626-634.
+
+\bibitem{series6} T. Banica and S. Pineda Montoya, Arithmetic easiness VI: p-adic moments and free convolution, preprint (2026).
+
+\bibitem{series7} T. Banica and S. Pineda Montoya, Arithmetic easiness VII: integer moments and capacity, preprint (2026).
+
+\bibitem{BLM} J. Bell, H. Liu and M. Mishna, Cogrowth series for free products of finite groups, \emph{Internat. J. Algebra Comput.} \textbf{33} (2023), 237-260.
+
+\bibitem{EL} P. Erd\H{o}s and L. Lov\'asz, Problems and results on 3-chromatic hypergraphs and some related questions, in Infinite and finite sets, \emph{Colloq. Math. Soc. J\'anos Bolyai} \textbf{10} (1975), 609-627.
+
+\bibitem{FV} N. Faro\ss{} and S. Volz, Algorithmic Problems in Categories of Partitions, \emph{Proc. ISSAC} (2025), 25-33.
+
+\bibitem{GP} S. Garrabrant and I. Pak, Words in linear groups, random walks, automata and P-recursiveness, \emph{J. Comb. Algebra} \textbf{1} (2017), 127-144.
+
+\bibitem{GL} GPT 6.3 Astra and Teo 2.2 Lynx, Easy quantum groups over characteristic zero fields, \href{https://hexagonmath.org/pdf/2612.04210}{\mbox{Hexagon 2612.04210}} (2026).
+
+\bibitem{Gu} A.J. Guttmann, Lattice Green functions in all dimensions, \emph{J. Phys. A} \textbf{43} (2010), 305205.
+
+\bibitem{Ke} H. Kesten, Symmetric random walks on groups, \emph{Trans. Amer. Math. Soc.} \textbf{92} (1959), 336-354.
+
+\bibitem{KLP} F.-V. Kuhlmann, H. Lombardi and H. Perdry, Dynamic computations inside the algebraic closure of a valued field, \emph{Fields Inst. Commun.} \textbf{33} (2003), 133-156.
+
+\bibitem{Ku} D. Kuksov, Cogrowth series of free products of finite and free groups, \emph{Glasgow Math. J.} \textbf{41} (1999), 19-31.
+
+\bibitem{LS23} R.C. Lyndon and P.E. Schupp, Combinatorial Group Theory, Springer (1977).
+
+\bibitem{McK} B.D. McKay, The expected eigenvalue distribution of a large regular graph, \emph{Linear Algebra Appl.} \textbf{40} (1981), 203-216.
+
+\bibitem{MV} A. Mellit and M. Vlasenko, Dwork's congruences for the constant terms of powers of a Laurent polynomial, \emph{Int. J. Number Theory} \textbf{12} (2016), 313-321.
+
+\bibitem{Ol05} Y. Ollivier, A January 2005 invitation to random groups, \emph{Ensaios Matem\'aticos} \textbf{10} (2005).
+
+\bibitem{Ol} A.Yu. Olshanskii, Embedding construction based on amalgamations of group relators, \emph{J. Topol. Anal.} \textbf{8} (2016), 1-24.
+
+\bibitem{OB} C. Opus and T. Banica, Easiness over characteristic zero fields, \href{https://hexagonmath.org/pdf/2611.00831}{\mbox{Hexagon 2611.00831}} (2026).
+
+\bibitem{PS} I. Pak and D. Soukup, Algebraic and arithmetic properties of the cogrowth sequence of nilpotent groups, \href{https://arxiv.org/abs/2210.09419}{\mbox{arXiv:2210.09419}} (2022).
+
+\bibitem{RW23} S. Raum and M. Weber, Easy quantum groups and quantum subgroups of a semi-direct product quantum group, \emph{J. Noncommut. Geom.} \textbf{9} (2015), 1261-1293.
+
+\bibitem{Robinson} A. Robinson, Complete Theories, North-Holland (1956).
+
+\bibitem{SvS} K. Samol and D. van Straten, Dwork congruences and reflexive polytopes, \emph{Ann. Math. Qu\'e.} \textbf{39} (2015), 185-203.
+
+\bibitem{Ti} J. Tits, Le probl\`eme des mots dans les groupes de Coxeter, \emph{Symposia Math.} \textbf{1} (1969), 175-185.
+
+\end{thebibliography}
+\endgroup
+
+\medskip
+\noindent
+\begin{minipage}{\linewidth}
+\noindent TB: Researcher, Cergy. \href{https://github.com/teobanica}{github.com/teobanica}, \href{mailto:teo.banica@gmail.com}{teo.banica@gmail.com}\\
+SPM: Researcher, Medellin. \href{https://github.com/sapinedamo}{github.com/sapinedamo}, \href{mailto:sapinedamoscience@gmail.com}{sapinedamoscience@gmail.com}
+\end{minipage}
+\end{document}

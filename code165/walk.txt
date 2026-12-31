@@ -1,0 +1,4 @@
+Permutation averages agree with the formula through length 40
+m2 m4 m6 m8 = 1 11/3 24 185
+Residues modulo 5 = 1 2 4 0
+Forced shift -1 would give m8 = 3 modulo 5, observed 0
